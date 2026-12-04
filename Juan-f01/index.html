@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <!-- Meta tags completas para instalación PWA en iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Carlos · Fit">
+  <meta name="theme-color" content="#000000">
+  <title>Carlos · Plan Fit | Preparador Omar Mtz.</title>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — MODO NEGRO OLED + GLASSMORPHISM
+       ========================================================= */
+    :root {
+      --bg: #000000;
+      --card: #0c0c0f;
+      --card-2: #141419;
+      --input-bg: #050507;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #ffffff;
+      --text-soft: #d4d4d8;
+      --muted: #8e8e93;
+
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --green-dim: rgba(34, 197, 94, 0.14);
+      --green-border: rgba(34, 197, 94, 0.32);
+
+      --blue: #38bdf8;
+      --blue-dim: rgba(56, 189, 248, 0.14);
+      --blue-border: rgba(56, 189, 248, 0.30);
+
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.30);
+
+      --purple: #a855f7;
+      --red: #f43f5e;
+      --red-dim: rgba(244, 63, 94, 0.14);
+
+      --radius: 20px;
+      --radius-sm: 14px;
+      --radius-xs: 10px;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% -8%, rgba(34, 197, 94, 0.11), transparent 42%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-top: calc(14px + var(--safe-top));
+      padding-bottom: calc(96px + var(--safe-bottom));
+    }
+
+    .container {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* =========================================================
+       TIPOGRAFÍA Y UTILIDADES DE LAYOUT
+       ========================================================= */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    h1 { font-size: 24px; }
+    h2 { font-size: 17px; }
+    h3 { font-size: 15px; }
+    p { margin: 0; }
+
+    .muted { color: var(--muted); font-size: 13px; }
+    .soft { color: var(--text-soft); font-size: 14px; }
+    .small { font-size: 12px; }
+    .xs { font-size: 11px; }
+
+    .text-green { color: var(--green); }
+    .text-blue { color: var(--blue); }
+    .text-amber { color: var(--amber); }
+    .text-purple { color: var(--purple); }
+    .text-red { color: var(--red); }
+
+    .flex { display: flex; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .flex-center { display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .items-center { align-items: center; }
+    .flex-wrap { flex-wrap: wrap; }
+
+    .gap-6 { gap: 6px; }
+    .gap-8 { gap: 8px; }
+    .gap-10 { gap: 10px; }
+    .gap-12 { gap: 12px; }
+
+    .mt-4 { margin-top: 4px; }
+    .mt-6 { margin-top: 6px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-10 { margin-top: 10px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-14 { margin-top: 14px; }
+    .mb-6 { margin-bottom: 6px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-10 { margin-bottom: 10px; }
+    .mb-12 { margin-bottom: 12px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+
+    /* =========================================================
+       TARJETAS, HERO Y BADGES
+       ========================================================= */
+    .hero-card {
+      background: linear-gradient(150deg, #121218 0%, #08080b 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .avatar-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #060608;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hero-name {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .coach-signature {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 0.01em;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .card-sub {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+    .badge-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue-border); }
+    .badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .badge-muted { background: rgba(255, 255, 255, 0.06); color: var(--muted); border: 1px solid var(--border); }
+
+    /* =========================================================
+       BOTONES E INPUTS
+       ========================================================= */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+      color: var(--text);
+      background: var(--card-2);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #03150a;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #031522;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      background: var(--red-dim);
+      color: var(--red);
+      border-color: rgba(244, 63, 94, 0.32);
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      min-height: 36px;
+      font-size: 12px;
+      border-radius: var(--radius-xs);
+    }
+
+    .btn-full { width: 100%; }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      min-height: 42px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       BARRAS DE PROGRESO
+       ========================================================= */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #050507;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fill-green { background: linear-gradient(90deg, #16a34a, #4ade80); }
+    .fill-blue { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .fill-amber { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .fill-purple { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+
+    /* =========================================================
+       CHECKLISTS Y SELECTORES DE DIETA / GYM
+       ========================================================= */
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .check-row.checked {
+      border-color: var(--green-border);
+      background: rgba(34, 197, 94, 0.06);
+    }
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-row.checked .check-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .meal-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .opt-btn.active-a {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.09);
+      box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.25);
+    }
+    .opt-btn.active-b {
+      border-color: var(--blue);
+      background: rgba(56, 189, 248, 0.09);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Day Pills (Gym) */
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .day-pill {
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .day-pill strong { font-size: 13px; color: var(--text-soft); }
+    .day-pill span { font-size: 10px; }
+    .day-pill.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #03150a;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.28);
+    }
+    .day-pill.active strong, .day-pill.active span { color: #03150a; }
+
+    /* Cronómetro de Descanso */
+    .timer-sticky {
+      position: sticky;
+      top: calc(6px + var(--safe-top));
+      z-index: 25;
+      background: rgba(12, 12, 15, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78);
+    }
+    .timer-sticky.done {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px var(--green-dim), 0 12px 30px rgba(0, 0, 0, 0.78);
+    }
+    .timer-digits {
+      font-size: 30px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* Tabla de series por ejercicio */
+    .set-row {
+      display: grid;
+      grid-template-columns: 32px 1fr 1fr 44px;
+      gap: 6px;
+      align-items: center;
+      margin-top: 7px;
+    }
+    .set-num {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      padding: 8px 0;
+    }
+    .set-input {
+      padding: 8px 6px !important;
+      min-height: 38px !important;
+      text-align: center;
+      font-size: 14px !important;
+    }
+    .set-check-btn {
+      height: 38px;
+      border-radius: var(--radius-xs);
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .set-check-btn.done {
+      background: var(--green);
+      color: #03150a;
+      border-color: var(--green);
+    }
+
+    /* Detalles desplegables y tablas */
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    summary {
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    summary::-webkit-details-marker { display: none; }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .data-table th, .data-table td {
+      text-align: left;
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .data-table th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Gráfica SVG */
+    .chart-wrap {
+      width: 100%;
+      background: #060608;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    /* Vistas */
+    .tab-view { display: none; }
+    .tab-view.active { display: block; animation: fadeUp 0.18s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       BARRA INFERIOR FIJA CON GLASSMORPHISM
+       ========================================================= */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(8, 8, 12, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border);
+      padding: 8px 8px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .nav-btn.active {
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.11);
+    }
+
+    /* Toast de notificaciones (reemplaza alert) */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(90px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(18px);
+      background: #141419;
+      color: #ffffff;
+      border: 1px solid var(--green);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- =========================================================
+         PESTAÑA 1: INICIO
+         ========================================================= -->
+    <section id="view-inicio" class="tab-view active">
+      <!-- Encabezado Personalizado -->
+      <div class="hero-card">
+        <div class="flex-between">
+          <div class="flex items-center gap-12">
+            <div class="avatar-circle">
+              <div class="avatar-inner">C</div>
+            </div>
+            <div>
+              <div class="flex items-center gap-8 flex-wrap">
+                <h1 class="hero-name">Carlos</h1>
+                <span class="badge badge-amber">DEMO · Pérdida de grasa</span>
+              </div>
+              <div class="coach-signature">Preparador Omar Mtz.</div>
+            </div>
+          </div>
+          <span class="badge badge-muted" id="inicio-fecha">Hoy</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta Meta Diaria y Macros -->
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <h2>Meta Diaria</h2>
+            <p class="small muted mt-4">Déficit controlado para preservar músculo</p>
+          </div>
+          <div style="text-align:right;">
+            <div class="text-green" style="font-size:21px; font-weight:800;">2,200 <span class="small muted">kcal</span></div>
+            <div class="xs muted" id="inicio-kcal-done">0 kcal marcadas</div>
+          </div>
+        </div>
+
+        <div class="progress-track mt-10">
+          <div id="bar-kcal" class="progress-fill fill-green" style="width:0%"></div>
+        </div>
+
+        <div class="grid-2 mt-12">
+          <div class="card-sub">
+            <div class="flex-between xs">
+              <span class="muted">Proteína</span>
+              <strong class="text-blue">170 g</strong>
+            </div>
+            <div class="progress-track mt-6" style="height:6px;">
+              <div id="bar-prot" class="progress-fill fill-blue" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="card-sub">
+            <div class="flex-between xs">
+              <span class="muted">Carbohidratos</span>
+              <strong class="text-green">234 g</strong>
+            </div>
+            <div class="progress-track mt-6" style="height:6px;">
+              <div id="bar-carb" class="progress-fill fill-green" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="card-sub">
+            <div class="flex-between xs">
+              <span class="muted">Grasas</span>
+              <strong class="text-amber">65 g</strong>
+            </div>
+            <div class="progress-track mt-6" style="height:6px;">
+              <div id="bar-fat" class="progress-fill fill-amber" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="card-sub">
+            <div class="flex-between xs">
+              <span class="muted">Fibra</span>
+              <strong class="text-purple">31–35 g</strong>
+            </div>
+            <div class="progress-track mt-6" style="height:6px;">
+              <div id="bar-fiber" class="progress-fill fill-purple" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checklist Diario -->
+      <div class="card">
+        <div class="flex-between mb-10">
+          <div>
+            <h2>Checklist de Hoy</h2>
+            <p class="xs muted mt-4" id="checklist-progress-text">0 de 7 completados</p>
+          </div>
+          <button class="btn btn-sm" onclick="resetTodayChecklist()">Reiniciar día</button>
+        </div>
+        <div id="daily-checklist-container"></div>
+      </div>
+
+      <!-- Agua y Pasos -->
+      <div class="grid-2 mb-12">
+        <div class="card" style="margin-bottom:0;">
+          <div class="flex-between">
+            <h3>Agua</h3>
+            <span class="badge badge-blue" id="water-badge">0 ml</span>
+          </div>
+          <p class="xs muted mt-4">Meta: 3,500 ml (3.5 L)</p>
+          <div class="progress-track mt-8">
+            <div id="bar-water" class="progress-fill fill-blue" style="width:0%"></div>
+          </div>
+          <div class="grid-3 mt-10">
+            <button class="btn btn-sm" onclick="adjustWater(-250)">-250</button>
+            <button class="btn btn-sm btn-blue" onclick="adjustWater(250)">+250</button>
+            <button class="btn btn-sm btn-green" onclick="adjustWater(500)">+500</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="flex-between">
+            <h3>Pasos</h3>
+            <span class="badge badge-green" id="steps-badge">0%</span>
+          </div>
+          <p class="xs muted mt-4">Meta diaria: 8,000</p>
+          <div class="progress-track mt-8">
+            <div id="bar-steps" class="progress-fill fill-green" style="width:0%"></div>
+          </div>
+          <div class="mt-10">
+            <input type="number" id="input-steps-today" inputmode="numeric" placeholder="Ej. 8000" oninput="updateTodaySteps(this.value)">
+          </div>
+        </div>
+      </div>
+
+      <!-- Acceso Directo WhatsApp -->
+      <div class="card">
+        <div class="flex-between mb-8">
+          <div>
+            <h3>Revisión Semanal</h3>
+            <p class="xs muted mt-4" id="inicio-wa-hint">Envía tu reporte dominical a Preparador Omar Mtz.</p>
+          </div>
+        </div>
+        <button class="btn btn-green btn-full" onclick="sendWhatsAppReview()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Enviar revisión por WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 2: DIETA
+         ========================================================= -->
+    <section id="view-dieta" class="tab-view">
+      <div class="flex-between mb-12">
+        <div>
+          <h1>Plan de Alimentación</h1>
+          <p class="muted mt-4">Selecciona Opción A o B en cada horario</p>
+        </div>
+        <span class="badge badge-green">2,200 kcal</span>
+      </div>
+
+      <!-- Comidas A/B dinámicas -->
+      <div id="diet-meals-container"></div>
+
+      <!-- Tabla de Equivalencias Desplegable -->
+      <details>
+        <summary>
+          <span>Tabla de Equivalencias (Crudo vs Cocido)</span>
+          <span class="small text-blue">Ver / Ocultar</span>
+        </summary>
+        <p class="small muted mt-8">Pesa las carnes, papa y avena <strong>en crudo</strong>; el arroz, pasta y frijoles se miden <strong>ya cocidos</strong>.</p>
+        <table class="data-table mt-8">
+          <thead>
+            <tr>
+              <th>Grupo</th>
+              <th>Porción Base</th>
+              <th>Intercambios Directos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="text-blue">Proteínas Magras</strong><br><span class="xs muted">~40–45 g P</span></td>
+              <td>200 g pechuga de pollo <strong>en crudo</strong> (≈150 g cocida)</td>
+              <td>
+                • 200 g bistec de res magro <strong>en crudo</strong> (≈150 g cocido)<br>
+                • 180 g carne molida 90/10 <strong>en crudo</strong> (≈135 g cocida)<br>
+                • 200 g lomo de cerdo sin grasa <strong>en crudo</strong><br>
+                • 2 latas de atún en agua drenadas (≈200 g)<br>
+                • 1.5 scoops proteína whey (45 g)
+              </td>
+            </tr>
+            <tr>
+              <td><strong class="text-green">Carbohidratos</strong><br><span class="xs muted">~25–30 g C</span></td>
+              <td>2 tortillas de maíz (60 g)</td>
+              <td>
+                • ½ taza arroz o pasta <strong>cocidos</strong> (75–80 g)<br>
+                • 150 g papa o camote <strong>en crudo</strong> (1 pza mediana)<br>
+                • 40 g avena <strong>en crudo</strong> (½ taza)<br>
+                • 3 tostadas horneadas (36 g)<br>
+                • ½ taza frijoles/lentejas <strong>cocidos</strong> (90 g) + 1 tortilla
+              </td>
+            </tr>
+            <tr>
+              <td><strong class="text-amber">Grasas</strong><br><span class="xs muted">~10 g G</span></td>
+              <td>½ aguacate mediano (70 g)</td>
+              <td>
+                • 2 cditas aceite de oliva/aguacate/canola (10 ml)<br>
+                • 1 cda rasa crema de cacahuate natural (18 g)<br>
+                • 15 g almendras o cacahuates naturales<br>
+                • 45 g queso panela (aporta además ~8 g proteína)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+
+      <!-- Lista de Súper Semanal -->
+      <div class="card">
+        <div class="flex-between mb-10">
+          <div>
+            <h2>Lista de Súper Semanal</h2>
+            <p class="small text-green mt-4"><strong>$900 – $1,150 MXN/semana (estimado)</strong></p>
+          </div>
+          <button class="btn btn-sm" onclick="clearGroceryList()">Limpiar lista</button>
+        </div>
+        <div id="grocery-container"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 3: GYM
+         ========================================================= -->
+    <section id="view-gym" class="tab-view">
+      <div class="flex-between mb-10">
+        <div>
+          <h1>Rutina Torso / Pierna</h1>
+          <p class="muted mt-4">4 días · Registra peso, reps y descanso</p>
+        </div>
+        <span class="badge badge-blue">Hipertrofia</span>
+      </div>
+
+      <!-- Cronómetro de Descanso Fijo -->
+      <div class="timer-sticky" id="timer-box">
+        <div class="flex-between">
+          <div>
+            <div class="xs muted">Cronómetro de Descanso</div>
+            <div class="timer-digits" id="timer-display">02:00</div>
+          </div>
+          <div class="flex gap-6">
+            <button class="btn btn-sm btn-green" id="timer-toggle-btn" onclick="toggleTimer()">Iniciar</button>
+            <button class="btn btn-sm" onclick="resetTimer()">Reiniciar</button>
+          </div>
+        </div>
+        <div class="grid-5 mt-8">
+          <button class="btn btn-sm" onclick="setTimer(60, false)">60s</button>
+          <button class="btn btn-sm" onclick="setTimer(90, false)">90s</button>
+          <button class="btn btn-sm" onclick="setTimer(120, false)">120s</button>
+          <button class="btn btn-sm" onclick="setTimer(150, false)">150s</button>
+          <button class="btn btn-sm" onclick="setTimer(180, false)">180s</button>
+        </div>
+      </div>
+
+      <!-- Selector de 4 días -->
+      <div class="day-pills" id="gym-day-pills"></div>
+
+      <!-- Mini Tarjeta Explicativa de RIR -->
+      <div class="card-sub mb-12 small">
+        <strong class="text-blue">Guía rápida de RIR (Repeticiones en Recámara):</strong>
+        <div class="grid-3 mt-6 xs muted">
+          <div><strong class="text-green">RIR 2:</strong> 2 reps en recámara</div>
+          <div><strong class="text-amber">RIR 1:</strong> 1 rep en recámara</div>
+          <div><strong class="text-red">RIR 0:</strong> Fallo técnico</div>
+        </div>
+      </div>
+
+      <!-- Ejercicios del día seleccionado -->
+      <div id="gym-exercises-container"></div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 4: PROGRESO
+         ========================================================= -->
+    <section id="view-progreso" class="tab-view">
+      <div class="flex-between mb-12">
+        <div>
+          <h1>Progreso y Bitácora</h1>
+          <p class="muted mt-4">Revisión dominical · Preparador Omar Mtz.</p>
+        </div>
+        <span class="badge badge-green">Seguimiento</span>
+      </div>
+
+      <!-- Gráfica SVG de Evolución -->
+      <div class="card">
+        <div class="flex-between">
+          <h2>Evolución de Peso Promedio</h2>
+          <span class="badge badge-blue" id="chart-latest-badge">84.0 kg</span>
+        </div>
+        <p class="xs muted mt-4">Referencia inicial: Semana 0 (84.0 kg)</p>
+        <div class="chart-wrap" id="weight-chart-box"></div>
+      </div>
+
+      <!-- Formulario de Bitácora Dominical -->
+      <div class="card">
+        <h2 class="mb-10">Bitácora Dominical</h2>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Semana #</label>
+            <input type="number" id="prog-week" inputmode="numeric" placeholder="1">
+          </div>
+          <div>
+            <label class="field-label">Promedio calculado (kg)</label>
+            <input type="text" id="prog-avg-display" readonly value="Sin registro" style="color:var(--green); font-weight:700;">
+          </div>
+        </div>
+
+        <label class="field-label mt-10">4 Pesajes en Ayunas (kg)</label>
+        <div class="grid-4">
+          <input type="number" step="0.05" inputmode="decimal" id="prog-w1" placeholder="P1" oninput="updateLiveAvg()">
+          <input type="number" step="0.05" inputmode="decimal" id="prog-w2" placeholder="P2" oninput="updateLiveAvg()">
+          <input type="number" step="0.05" inputmode="decimal" id="prog-w3" placeholder="P3" oninput="updateLiveAvg()">
+          <input type="number" step="0.05" inputmode="decimal" id="prog-w4" placeholder="P4" oninput="updateLiveAvg()">
+        </div>
+
+        <div class="grid-2 mt-10">
+          <div>
+            <label class="field-label">Cintura (cm)</label>
+            <input type="number" step="0.5" inputmode="decimal" id="prog-waist" placeholder="Ej. 88.5">
+          </div>
+          <div>
+            <label class="field-label">Abdomen (cm)</label>
+            <input type="number" step="0.5" inputmode="decimal" id="prog-abd" placeholder="Ej. 93.0">
+          </div>
+          <div>
+            <label class="field-label">Rendimiento en básicos</label>
+            <select id="prog-perf">
+              <option value="Subió">Subió</option>
+              <option value="Se mantuvo" selected>Se mantuvo</option>
+              <option value="Bajó">Bajó</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Adherencia al plan (%)</label>
+            <input type="number" min="0" max="100" inputmode="numeric" id="prog-adh" placeholder="Ej. 90">
+          </div>
+        </div>
+
+        <!-- Sliders Subjetivos 1-10 -->
+        <div class="grid-2 mt-12">
+          <div class="card-sub">
+            <div class="flex-between xs">
+              <span class="muted">Hambre</span>
+              <strong class="text-amber"><span id="lbl-hunger">5</span>/10</strong>
+            </div>
+            <input type="range" min="1" max="10" value="5" id="prog-hunger" oninput="document.getElementById('lbl-hunger').textContent=this.value">
+          </div>
+          <div class="card-sub">
+            <div class="flex-between xs">
+              <span class="muted">Energía</span>
+              <strong class="text-green"><span id="lbl-energy">7</span>/10</strong>
+            </div>
+            <input type="range" min="1" max="10" value="7" id="prog-energy" oninput="document.getElementById('lbl-energy').textContent=this.value">
+          </div>
+          <div class="card-sub">
+            <div class="flex-between xs">
+              <span class="muted">Calidad de sueño</span>
+              <strong class="text-blue"><span id="lbl-sleep">7</span>/10</strong>
+            </div>
+            <input type="range" min="1" max="10" value="7" id="prog-sleep" oninput="document.getElementById('lbl-sleep').textContent=this.value">
+          </div>
+          <div class="card-sub">
+            <div class="flex-between xs">
+              <span class="muted">Estrés</span>
+              <strong class="text-amber"><span id="lbl-stress">4</span>/10</strong>
+            </div>
+            <input type="range" min="1" max="10" value="4" id="prog-stress" oninput="document.getElementById('lbl-stress').textContent=this.value">
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <label class="field-label">Comentarios / Notas de la semana</label>
+          <textarea id="prog-notes" rows="2" placeholder="Sensaciones en gym, saciedad, salidas fuera..."></textarea>
+        </div>
+
+        <!-- Botones Guardar / WhatsApp / Copiar -->
+        <div class="mt-12 flex" style="flex-direction:column; gap:8px;">
+          <button class="btn btn-blue btn-full" onclick="saveWeeklyProgress()">Guardar semana</button>
+          <button class="btn btn-green btn-full" onclick="sendWhatsAppReview()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Enviar revisión por WhatsApp
+          </button>
+          <button class="btn btn-full" onclick="copyReviewReport()">Copiar reporte (respaldo)</button>
+        </div>
+      </div>
+
+      <!-- Historial de Semanas -->
+      <div class="card">
+        <h2 class="mb-8">Historial de Semanas</h2>
+        <div id="weekly-history-container"></div>
+      </div>
+
+      <!-- Respaldo JSON -->
+      <div class="card">
+        <h2>Respaldo de Datos</h2>
+        <p class="small muted mt-4">Todos tus avances se guardan en tu teléfono. Exporta una copia cuando cambies de dispositivo.</p>
+        <div class="grid-2 mt-10">
+          <button class="btn btn-sm btn-blue" onclick="exportBackupJSON()">Exportar respaldo (JSON)</button>
+          <button class="btn btn-sm" onclick="document.getElementById('import-json-input').click()">Importar respaldo (JSON)</button>
+          <input type="file" id="import-json-input" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)">
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 5: GUÍA
+         ========================================================= -->
+    <section id="view-guia" class="tab-view">
+      <div class="flex-between mb-12">
+        <div>
+          <h1>Guía del Plan</h1>
+          <p class="muted mt-4">Protocolos clave para ejecutar al máximo</p>
+        </div>
+        <span class="badge badge-blue">Referencia</span>
+      </div>
+
+      <div class="card">
+        <h2 class="text-green">1. Protocolo de Calentamiento (6–8 min)</h2>
+        <p class="soft mt-8">Evita el cardio extenso antes de levantar pesas. El objetivo es lubricar articulaciones y activar el sistema nervioso sin fatigar:</p>
+        <ul class="muted mt-8" style="padding-left:18px; margin:8px 0 0;">
+          <li class="mb-6"><strong>Movilidad dinámica (3 min):</strong> Círculos de hombros, rotaciones torácicas y retracciones escapulares en días de Torso; balanceos de cadera, sentadilla profunda libre y puentes de glúteo en días de Pierna.</li>
+          <li><strong>3 series de aproximación en el primer ejercicio básico:</strong>
+            <br>• Serie 1: <strong>40%</strong> del peso de trabajo × 8–10 reps (controlado).
+            <br>• Serie 2: <strong>65%</strong> del peso de trabajo × 5 reps.
+            <br>• Serie 3: <strong>85%</strong> del peso de trabajo × 2–3 reps (explosivas, sin cansar).
+            <br>Descansa 2 minutos e inicia tus series efectivas.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="text-blue">2. Doble Progresión y Semana de Descarga</h2>
+        <p class="soft mt-8"><strong>Método de Doble Progresión:</strong> Elige un peso que te permita cumplir el mínimo del rango respetando el RIR (ej. 6 reps en Press Banca con RIR 2). Cada semana busca sumar 1 repetición con técnica limpia. Al dominar el tope del rango en todas las series (ej. 4×8), sube <strong>+2.5 kg en torso</strong> o <strong>+2.5 a 5 kg en pierna</strong> y reinicia en el mínimo del rango.</p>
+        <p class="soft mt-10"><strong>Semana de Descarga (Deload):</strong> Aplícala cada <strong>6 a 8 semanas</strong>, o antes si acumulas fatiga persistente, molestias articulares o caída de fuerza en 2 sesiones seguidas. Mantén los mismos ejercicios reduciendo las series a la mitad y bajando 10–15% el peso (RIR 3–4).</p>
+      </div>
+
+      <div class="card">
+        <h2 class="text-amber">3. Protocolo de Vida Real (México)</h2>
+        <p class="soft mt-8">Cuando comas fuera de casa, mantén tu déficit sin estrés siguiendo estas reglas:</p>
+        <div class="card-sub mt-8 small">
+          <strong>Taquerías:</strong> Pide 4 a 5 tacos de bistec, asada, pollo o alambre sin queso en tortilla sencilla (evita doble tortilla aceitada, suadero, tripa o carnitas fritas). Cilantro, cebolla, limón, nopales y salsa libres.
+        </div>
+        <div class="card-sub mt-8 small">
+          <strong>Fondas / Comida corrida:</strong> Consomé o sopa de verduras (evita cremas), plato fuerte a la plancha o en salsa, elige arroz <em>o</em> frijoles (no ambos con 6 tortillas) y agua natural o sin azúcar.
+        </div>
+        <div class="card-sub mt-8 small">
+          <strong>Antojitos al comal:</strong> Tlacoyos, huaraches o quesadillas siempre <strong>al comal</strong> (nunca fritos), con proteína encima (pollo deshebrado, bistec o queso panela) y sin crema.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. Suplementación Basada en Evidencia</h2>
+        <table class="data-table mt-8">
+          <thead>
+            <tr><th>Suplemento</th><th>Dosis</th><th>Función principal</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="text-green">Proteína Whey</strong></td>
+              <td>1–1.5 scoops</td>
+              <td>Práctica para alcanzar los 170 g diarios de proteína sin cocinar extra.</td>
+            </tr>
+            <tr>
+              <td><strong class="text-blue">Creatina Monohidrato</strong></td>
+              <td>5 g diarios</td>
+              <td>Todos los días (incluso descanso); protege fuerza y masa muscular en déficit.</td>
+            </tr>
+            <tr>
+              <td><strong class="text-amber">Electrolitos / Agua</strong></td>
+              <td>3.5 L + sodio</td>
+              <td>Sostener hidratación y 500–1,000 mg de sodio extra en días de sudoración intensa.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>5. Reglas Objetivas de Ajuste</h2>
+        <p class="soft mt-8">El peso diario fluctúa naturalmente por agua, sodio y glucógeno. Solo realizaremos ajustes en calorías o pasos tras <strong>2 semanas consecutivas de estancamiento real</strong> en tu <strong>peso promedio semanal y cintura</strong>, siempre que tu adherencia haya sido <strong>mayor al 85%</strong>.</p>
+      </div>
+
+      <!-- Tarjeta Final con Firma y Aviso Educativo -->
+      <div class="hero-card" style="margin-bottom:0;">
+        <div class="flex-between">
+          <div>
+            <div class="badge badge-green">Plan Oficial</div>
+            <h2 class="mt-8">Plan diseñado por Preparador Omar Mtz.</h2>
+          </div>
+        </div>
+        <p class="small muted mt-10">
+          Este acompañamiento es estrictamente deportivo y educativo; no sustituye una valoración médica o clínica presencial.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =========================================================
+       BARRA DE NAVEGACIÓN INFERIOR FIJA (GLASSMORPHISM)
+       ========================================================= -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-btn active" data-tab="inicio" onclick="switchTab('inicio')">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-btn" data-tab="dieta" onclick="switchTab('dieta')">
+      <svg viewBox="0 0 24 24"><path d="M4 3v7a4 4 0 0 0 4 4v7"/><path d="M8 3v7"/><path d="M16 3v18"/><path d="M16 3c2.5 0 4 2 4 5s-1.5 5-4 5"/></svg>
+      <span>Dieta</span>
+    </button>
+    <button class="nav-btn" data-tab="gym" onclick="switchTab('gym')">
+      <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/></svg>
+      <span>Gym</span>
+    </button>
+    <button class="nav-btn" data-tab="progreso" onclick="switchTab('progreso')">
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
+      <span>Progreso</span>
+    </button>
+    <button class="nav-btn" data-tab="guia" onclick="switchTab('guia')">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Guía</span>
+    </button>
+  </nav>
+
+  <!-- Notificación flotante Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Guardado</div>
+
+  <script>
+    /* =========================================================
+       CONFIGURACIÓN Y DATOS DEL CLIENTE DE PRUEBA (CARLOS)
+       ========================================================= */
+    const STORAGE_KEY = 'omar_mtz_plan_carlos_418';
+
+    const TARGETS = {
+      kcal: 2200,
+      prot: 170,
+      fat: 65,
+      carb: 234,
+      fiber: 33,
+      water: 3500,
+      steps: 8000
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: 'desayuno', label: 'Desayuno', sub: '8:00 AM · ~550 kcal', kcal: 550, prot: 42, fat: 18, carb: 56, fiber: 9 },
+      { id: 'comida', label: 'Comida', sub: '2:00 PM · ~680 kcal', kcal: 680, prot: 50, fat: 21, carb: 73, fiber: 10 },
+      { id: 'pre', label: 'Pre-entreno', sub: '5:30 PM · ~310 kcal', kcal: 310, prot: 28, fat: 5, carb: 39, fiber: 5 },
+      { id: 'cena', label: 'Cena', sub: '9:00 PM · ~660 kcal', kcal: 660, prot: 50, fat: 21, carb: 66, fiber: 9 },
+      { id: 'creatina', label: 'Creatina 5 g', sub: 'Diaria (incluso días de descanso)' },
+      { id: 'whey', label: 'Proteína Whey', sub: 'Scoop según opción elegida' },
+      { id: 'pasos', label: 'Meta 8,000 pasos', sub: 'NEAT diario completado' }
+    ];
+
+    const DIET_MEALS = [
+      {
+        id: 'desayuno',
+        name: 'Desayuno',
+        time: '8:00 AM',
+        summary: '~550 kcal · 42g P',
+        optA: '3 huevos enteros + 3 claras (o 120 g claras líquidas) con 1 cdita aceite (5 ml) + 3 tortillas de maíz (90 g) + ½ taza frijoles de la olla cocidos (90 g) + nopales/pico de gallo.',
+        optB: '1.5 scoops proteína whey (45 g) + 60 g avena en crudo (¾ taza) + 1 plátano mediano (100 g) + 1 cda crema de cacahuate natural (18 g) + agua y canela.'
+      },
+      {
+        id: 'comida',
+        name: 'Comida',
+        time: '2:00 PM',
+        summary: '~680 kcal · 50g P',
+        optA: '200 g pechuga de pollo en crudo (≈150 g cocida) a la plancha + 1.5 tazas arroz blanco cocido (230 g) + ½ aguacate mediano (70 g) + 1 cdita aceite (5 ml) + 1–2 tazas verduras.',
+        optB: '180 g carne molida de res 90/10 en crudo (≈135 g cocida) a la mexicana + 1.5 tazas pasta cocida (220 g) + 1 cdita aceite (5 ml) + verduras salteadas.'
+      },
+      {
+        id: 'pre',
+        name: 'Pre-entreno',
+        time: '5:30 PM',
+        summary: '~310 kcal · 28g P',
+        optA: '1 scoop proteína whey (30 g) en agua + 1 plátano grande (120 g) + 1 tostada de arroz inflado.',
+        optB: '150 g yogur griego natural sin azúcar + ½ scoop proteína whey (15 g) + 1 manzana mediana + 20 g avena en crudo.'
+      },
+      {
+        id: 'cena',
+        name: 'Cena Post-entreno',
+        time: '9:00 PM',
+        summary: '~660 kcal · 50g P',
+        optA: '200 g bistec de res magro en crudo (≈150 g cocido) con 1 cdita aceite + 250 g papa en crudo (≈1.5 piezas medianas) + 2 tortillas de maíz (60 g) + ½ aguacate mediano (70 g) + ensalada/nopales.',
+        optB: '2 latas de atún en agua drenadas (≈200 g) + 4 tostadas horneadas (48 g) + 1 taza arroz cocido (150 g) + ½ aguacate mediano (70 g) + 1 cda mayonesa ligera (15 g) + pico de gallo.'
+      }
+    ];
+
+    const GROCERY_GROUPS = [
+      {
+        title: 'Proteínas',
+        color: 'text-blue',
+        items: [
+          '1.2 kg pechuga de pollo sin piel',
+          '1.0 kg bistec de res magro',
+          '800 g carne molida de res 90/10',
+          '6 latas de atún en agua',
+          '1 cartera de 30 huevos (o 18 huevos + claras)',
+          '500 g yogur griego natural sin azúcar'
+        ]
+      },
+      {
+        title: 'Carbohidratos',
+        color: 'text-green',
+        items: [
+          '1 kg tortillas de maíz',
+          '1 kg arroz blanco',
+          '1 paquete pasta (500 g)',
+          '1.2 kg papa',
+          '500 g avena en hojuelas',
+          '½ kg frijol para cocer',
+          '1 paquete tostadas horneadas',
+          '1 paquete tostadas de arroz inflado'
+        ]
+      },
+      {
+        title: 'Frutas y Verduras',
+        color: 'text-purple',
+        items: [
+          '1.5 kg plátano',
+          '1 kg manzana',
+          '1 kg jitomate, ½ kg cebolla y limones',
+          '1 bolsa nopales',
+          '1 kg verduras variadas (brócoli, calabacita, ensalada)'
+        ]
+      },
+      {
+        title: 'Grasas',
+        color: 'text-amber',
+        items: [
+          '4 a 5 aguacates medianos',
+          'Crema de cacahuate natural',
+          'Aceite de cocina y mayonesa ligera'
+        ]
+      }
+    ];
+
+    const GYM_ROUTINES = [
+      {
+        id: 'lun',
+        short: 'Lun',
+        label: 'Torso A',
+        title: 'Lunes — Torso A',
+        desc: 'Enfoque en básicos horizontales de empuje y tracción.',
+        exercises: [
+          { id: 'ta1', name: 'Press banca plano barra', sets: 4, reps: '6–8', rest: 165, restLabel: '2.5–3 min', rir: 'RIR 2' },
+          { id: 'ta2', name: 'Remo con barra o pecho apoyado', sets: 4, reps: '6–8', rest: 150, restLabel: '2.5 min', rir: 'RIR 2' },
+          { id: 'ta3', name: 'Press inclinado mancuernas', sets: 3, reps: '8–10', rest: 120, restLabel: '2 min', rir: 'RIR 1–2' },
+          { id: 'ta4', name: 'Jalón al pecho polea', sets: 3, reps: '8–10', rest: 120, restLabel: '2 min', rir: 'RIR 1–2' },
+          { id: 'ta5', name: 'Elevaciones laterales', sets: 4, reps: '12–15', rest: 90, restLabel: '1.5 min', rir: 'RIR 0–1' },
+          { id: 'ta6', name: 'Curl bíceps barra Z', sets: 3, reps: '10–12', rest: 90, restLabel: '1.5 min', rir: 'RIR 1' }
+        ]
+      },
+      {
+        id: 'mar',
+        short: 'Mar',
+        label: 'Pierna A',
+        title: 'Martes — Pierna A (Cuádriceps)',
+        desc: 'Enfoque dominante de rodilla + cadena posterior de apoyo.',
+        exercises: [
+          { id: 'pa1', name: 'Sentadilla libre o hack', sets: 4, reps: '6–8', rest: 180, restLabel: '3 min', rir: 'RIR 2' },
+          { id: 'pa2', name: 'Peso muerto rumano', sets: 3, reps: '8–10', rest: 150, restLabel: '2.5 min', rir: 'RIR 2' },
+          { id: 'pa3', name: 'Prensa 45°', sets: 3, reps: '10–12', rest: 120, restLabel: '2 min', rir: 'RIR 1–2' },
+          { id: 'pa4', name: 'Extensión cuádriceps', sets: 3, reps: '12–15', rest: 90, restLabel: '1.5 min', rir: 'RIR 0–1' },
+          { id: 'pa5', name: 'Elevación talones de pie', sets: 4, reps: '12–15', rest: 90, restLabel: '1.5 min', rir: 'RIR 0–1' },
+          { id: 'pa6', name: 'Crunch en polea alta', sets: 3, reps: '12–15', rest: 90, restLabel: '1.5 min', rir: 'RIR 1' }
+        ]
+      },
+      {
+        id: 'jue',
+        short: 'Jue',
+        label: 'Torso B',
+        title: 'Jueves — Torso B',
+        desc: 'Volumen de hipertrofia en máquinas, poleas y brazos.',
+        exercises: [
+          { id: 'tb1', name: 'Press inclinado máquina/Smith', sets: 3, reps: '8–10', rest: 120, restLabel: '2 min', rir: 'RIR 1–2' },
+          { id: 'tb2', name: 'Remo polea baja neutro', sets: 3, reps: '8–10', rest: 120, restLabel: '2 min', rir: 'RIR 1–2' },
+          { id: 'tb3', name: 'Pec deck o cruces polea', sets: 3, reps: '12–15', rest: 90, restLabel: '1.5 min', rir: 'RIR 1' },
+          { id: 'tb4', name: 'Dominadas asistidas o jalón cerrado', sets: 3, reps: '8–10', rest: 120, restLabel: '2 min', rir: 'RIR 1–2' },
+          { id: 'tb5', name: 'Facepull o pájaros máquina', sets: 3, reps: '12–15', rest: 90, restLabel: '1.5 min', rir: 'RIR 1' },
+          { id: 'tb6', name: 'Extensión tríceps polea cuerda', sets: 3, reps: '10–12', rest: 90, restLabel: '1.5 min', rir: 'RIR 0–1' },
+          { id: 'tb7', name: 'Curl martillo', sets: 3, reps: '10–12', rest: 90, restLabel: '1.5 min', rir: 'RIR 0–1' }
+        ]
+      },
+      {
+        id: 'vie',
+        short: 'Vie',
+        label: 'Pierna B',
+        title: 'Viernes — Pierna B (Isquio/Glúteo)',
+        desc: 'Enfoque dominante de cadera, isquiotibiales y unilateral.',
+        exercises: [
+          { id: 'pb1', name: 'Hip thrust barra/máquina', sets: 4, reps: '8–10', rest: 150, restLabel: '2.5 min', rir: 'RIR 1–2' },
+          { id: 'pb2', name: 'Curl femoral sentado/tumbado', sets: 4, reps: '10–12', rest: 120, restLabel: '2 min', rir: 'RIR 1' },
+          { id: 'pb3', name: 'Sentadilla búlgara o zancadas', sets: 3, reps: '8–10 c/p', rest: 120, restLabel: '2 min', rir: 'RIR 1–2' },
+          { id: 'pb4', name: 'Aductor máquina', sets: 3, reps: '12–15', rest: 90, restLabel: '1.5 min', rir: 'RIR 1' },
+          { id: 'pb5', name: 'Elevación talones sentado/prensa', sets: 4, reps: '12–15', rest: 90, restLabel: '1.5 min', rir: 'RIR 0–1' },
+          { id: 'pb6', name: 'Elevación de piernas colgado', sets: 3, reps: '10–15', rest: 90, restLabel: '1.5 min', rir: 'RIR 1' }
+        ]
+      }
+    ];
+
+    /* =========================================================
+       GESTIÓN DE ESTADO Y LOCALSTORAGE AISLADO
+       ========================================================= */
+    function getTodayDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDefaultState() {
+      return {
+        dailyByDate: {}, // { 'YYYY-MM-DD': { checks:{}, water:0, steps:0 } }
+        dietChoices: { desayuno: 'A', comida: 'A', pre: 'A', cena: 'A' },
+        groceries: {},
+        gymSets: {},     // { exId: [{w:'', r:'', done:false}, ...] }
+        selectedGymDay: 0,
+        weeklyLogs: [
+          {
+            id: 'base-0',
+            week: 0,
+            weight: 84.0,
+            waist: null,
+            abd: null,
+            perf: 'Se mantuvo',
+            adh: null,
+            hunger: null,
+            energy: null,
+            sleep: null,
+            stress: null,
+            notes: 'Peso inicial de referencia',
+            isBase: true
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(getDefaultState(), parsed);
+        if (!Array.isArray(merged.weeklyLogs) || merged.weeklyLogs.length === 0) {
+          merged.weeklyLogs = getDefaultState().weeklyLogs;
+        }
+        return merged;
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('No se pudo guardar localmente');
+      }
+    }
+
+    function getTodayData() {
+      const key = getTodayDateKey();
+      if (!state.dailyByDate[key]) {
+        state.dailyByDate[key] = { checks: {}, water: 0, steps: 0 };
+      }
+      return state.dailyByDate[key];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* =========================================================
+       NAVEGACIÓN ENTRE PESTAÑAS
+       ========================================================= */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + tabId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (tabId === 'inicio') renderInicio();
+      if (tabId === 'dieta') renderDieta();
+      if (tabId === 'gym') renderGym();
+      if (tabId === 'progreso') renderProgreso();
+    }
+
+    /* =========================================================
+       PESTAÑA 1: INICIO
+       ========================================================= */
+    function renderInicio() {
+      const today = getTodayData();
+      const now = new Date();
+      const daysEs = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      document.getElementById('inicio-fecha').textContent =
+        `${daysEs[now.getDay()]} ${now.getDate()}/${now.getMonth() + 1}`;
+
+      // Calcular macros marcados según las 4 comidas del checklist
+      let kcal = 0, prot = 0, fat = 0, carb = 0, fiber = 0, doneCount = 0;
+      CHECKLIST_ITEMS.forEach(item => {
+        if (today.checks[item.id]) {
+          doneCount++;
+          if (item.kcal) {
+            kcal += item.kcal;
+            prot += item.prot;
+            fat += item.fat;
+            carb += item.carb;
+            fiber += item.fiber;
+          }
+        }
+      });
+
+      document.getElementById('inicio-kcal-done').textContent = `${kcal.toLocaleString('es-MX')} kcal marcadas`;
+      document.getElementById('bar-kcal').style.width = Math.min(100, (kcal / TARGETS.kcal) * 100) + '%';
+      document.getElementById('bar-prot').style.width = Math.min(100, (prot / TARGETS.prot) * 100) + '%';
+      document.getElementById('bar-carb').style.width = Math.min(100, (carb / TARGETS.carb) * 100) + '%';
+      document.getElementById('bar-fat').style.width = Math.min(100, (fat / TARGETS.fat) * 100) + '%';
+      document.getElementById('bar-fiber').style.width = Math.min(100, (fiber / TARGETS.fiber) * 100) + '%';
+
+      document.getElementById('checklist-progress-text').textContent =
+        `${doneCount} de ${CHECKLIST_ITEMS.length} completados`;
+
+      // Renderizar Checklist
+      const listEl = document.getElementById('daily-checklist-container');
+      listEl.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = !!today.checks[item.id];
+        const mealChoice = state.dietChoices[item.id];
+        const choiceBadge = mealChoice
+          ? `<span class="badge ${mealChoice === 'A' ? 'badge-green' : 'badge-blue'}">Opción ${mealChoice}</span>`
+          : '';
+        return `
+          <label class="check-row ${checked ? 'checked' : ''}">
+            <div class="flex items-center gap-10">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}', this.checked)">
+              <div>
+                <div class="check-title"><strong>${item.label}</strong></div>
+                <div class="xs muted">${item.sub}</div>
+              </div>
+            </div>
+            ${choiceBadge}
+          </label>
+        `;
+      }).join('');
+
+      // Agua
+      const water = today.water || 0;
+      document.getElementById('water-badge').textContent = `${water} ml`;
+      document.getElementById('bar-water').style.width = Math.min(100, (water / TARGETS.water) * 100) + '%';
+
+      // Pasos
+      const steps = today.steps || 0;
+      const stepsInput = document.getElementById('input-steps-today');
+      if (document.activeElement !== stepsInput) {
+        stepsInput.value = steps > 0 ? steps : '';
+      }
+      const stepsPct = Math.round((steps / TARGETS.steps) * 100);
+      document.getElementById('steps-badge').textContent = `${stepsPct}%`;
+      document.getElementById('bar-steps').style.width = Math.min(100, stepsPct) + '%';
+
+      // Indicar qué semana enviará el botón rápido de WhatsApp
+      const realWeeks = state.weeklyLogs.filter(x => !x.isBase);
+      const hintEl = document.getElementById('inicio-wa-hint');
+      if (realWeeks.length > 0) {
+        const last = realWeeks[realWeeks.length - 1];
+        hintEl.textContent = `Enviará tu última bitácora guardada (Semana ${last.week}).`;
+      } else {
+        hintEl.textContent = 'Envía tu reporte dominical a Preparador Omar Mtz.';
+      }
+    }
+
+    function toggleChecklistItem(id, checked) {
+      const today = getTodayData();
+      today.checks[id] = checked;
+      saveState();
+      renderInicio();
+    }
+
+    function resetTodayChecklist() {
+      const key = getTodayDateKey();
+      state.dailyByDate[key] = { checks: {}, water: 0, steps: 0 };
+      saveState();
+      renderInicio();
+      showToast('Registro de hoy reiniciado');
+    }
+
+    function adjustWater(delta) {
+      const today = getTodayData();
+      today.water = Math.max(0, (today.water || 0) + delta);
+      saveState();
+      renderInicio();
+    }
+
+    function updateTodaySteps(val) {
+      const today = getTodayData();
+      const num = Math.max(0, parseInt(val, 10) || 0);
+      today.steps = num;
+      // Marca automáticamente la casilla de pasos si alcanza 8,000
+      if (num >= TARGETS.steps) {
+        today.checks.pasos = true;
+      }
+      saveState();
+      const stepsPct = Math.round((num / TARGETS.steps) * 100);
+      document.getElementById('steps-badge').textContent = `${stepsPct}%`;
+      document.getElementById('bar-steps').style.width = Math.min(100, stepsPct) + '%';
+    }
+
+    /* =========================================================
+       PESTAÑA 2: DIETA Y LISTA DE SÚPER
+       ========================================================= */
+    function renderDieta() {
+      const mealsEl = document.getElementById('diet-meals-container');
+      mealsEl.innerHTML = DIET_MEALS.map(m => {
+        const selected = state.dietChoices[m.id] || 'A';
+        return `
+          <div class="card">
+            <div class="flex-between">
+              <div>
+                <h2>${m.name}</h2>
+                <p class="xs muted mt-4">${m.summary}</p>
+              </div>
+              <span class="badge badge-blue">${m.time}</span>
+            </div>
+            <div class="meal-toggle">
+              <button class="opt-btn ${selected === 'A' ? 'active-a' : ''}" onclick="selectDietOption('${m.id}', 'A')">
+                <div class="flex-between" style="width:100%;">
+                  <span class="badge badge-green">Opción A</span>
+                  ${selected === 'A' ? '<span class="xs text-green">✓ Elegida</span>' : ''}
+                </div>
+                <span class="small">${m.optA}</span>
+              </button>
+              <button class="opt-btn ${selected === 'B' ? 'active-b' : ''}" onclick="selectDietOption('${m.id}', 'B')">
+                <div class="flex-between" style="width:100%;">
+                  <span class="badge badge-blue">Opción B</span>
+                  ${selected === 'B' ? '<span class="xs text-blue">✓ Elegida</span>' : ''}
+                </div>
+                <span class="small">${m.optB}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderGroceries();
+    }
+
+    function selectDietOption(mealId, opt) {
+      state.dietChoices[mealId] = opt;
+      saveState();
+      renderDieta();
+      showToast(`Opción ${opt} guardada`);
+    }
+
+    function renderGroceries() {
+      const wrap = document.getElementById('grocery-container');
+      wrap.innerHTML = GROCERY_GROUPS.map((grp, gIdx) => `
+        <div class="mb-10">
+          <h3 class="${grp.color} mb-6">${grp.title}</h3>
+          ${grp.items.map((item, iIdx) => {
+            const key = `item_${gIdx}_${iIdx}`;
+            const checked = !!state.groceries[key];
+            return `
+              <label class="check-row ${checked ? 'checked' : ''}">
+                <div class="flex items-center gap-10">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleGrocery('${key}', this.checked)">
+                  <span class="check-title small">${item}</span>
+                </div>
+              </label>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function toggleGrocery(key, checked) {
+      state.groceries[key] = checked;
+      saveState();
+      renderGroceries();
+    }
+
+    function clearGroceryList() {
+      state.groceries = {};
+      saveState();
+      renderGroceries();
+      showToast('Lista de súper limpiada');
+    }
+
+    /* =========================================================
+       PESTAÑA 3: GYM + CRONÓMETRO WEB AUDIO + VIBRACIÓN
+       ========================================================= */
+    let timerDuration = 120;
+    let timerRemaining = 120;
+    let timerHandle = null;
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('timer-display').textContent = formatTimer(timerRemaining);
+      document.getElementById('timer-toggle-btn').textContent = timerHandle ? 'Pausar' : 'Iniciar';
+    }
+
+    function setTimer(sec, autoStart) {
+      clearInterval(timerHandle);
+      timerHandle = null;
+      timerDuration = sec;
+      timerRemaining = sec;
+      document.getElementById('timer-box').classList.remove('done');
+      updateTimerDisplay();
+      if (autoStart) toggleTimer();
+    }
+
+    function toggleTimer() {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+        updateTimerDisplay();
+        return;
+      }
+      if (timerRemaining <= 0) timerRemaining = timerDuration;
+      document.getElementById('timer-box').classList.remove('done');
+      timerHandle = setInterval(() => {
+        timerRemaining--;
+        updateTimerDisplay();
+        if (timerRemaining <= 0) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+          document.getElementById('timer-box').classList.add('done');
+          updateTimerDisplay();
+          triggerRestAlert();
+        }
+      }, 1000);
+      updateTimerDisplay();
+    }
+
+    function resetTimer() {
+      setTimer(timerDuration, false);
+    }
+
+    function triggerRestAlert() {
+      // Aviso sonoro suave con Web Audio API
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          [0, 0.24].forEach(delay => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 784; // Sol5 suave
+            gain.gain.setValueAtTime(0.14, ctx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.2);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + delay);
+            osc.stop(ctx.currentTime + delay + 0.21);
+          });
+        }
+      } catch (e) {}
+
+      // Vibración si el dispositivo la soporta
+      try {
+        if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+      } catch (e) {}
+
+      showToast('¡Descanso terminado! Siguiente serie');
+    }
+
+    function renderGym() {
+      const pillsEl = document.getElementById('gym-day-pills');
+      pillsEl.innerHTML = GYM_ROUTINES.map((day, idx) => `
+        <button class="day-pill ${idx === state.selectedGymDay ? 'active' : ''}" onclick="selectGymDay(${idx})">
+          <strong>${day.short}</strong>
+          <span>${day.label}</span>
+        </button>
+      `).join('');
+
+      const day = GYM_ROUTINES[state.selectedGymDay] || GYM_ROUTINES[0];
+      const wrap = document.getElementById('gym-exercises-container');
+
+      let html = `
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <h2>${day.title}</h2>
+              <p class="small muted mt-4">${day.desc}</p>
+            </div>
+            <button class="btn btn-sm" onclick="clearDayChecks(${state.selectedGymDay})">Limpiar ✓</button>
+          </div>
+        </div>
+      `;
+
+      day.exercises.forEach(ex => {
+        if (!state.gymSets[ex.id] || state.gymSets[ex.id].length !== ex.sets) {
+          state.gymSets[ex.id] = Array.from({ length: ex.sets }, () => ({ w: '', r: '', done: false }));
+        }
+        const sets = state.gymSets[ex.id];
+
+        html += `
+          <div class="card">
+            <div class="flex-between">
+              <h3>${ex.name}</h3>
+              <button class="btn btn-sm" onclick="setTimer(${ex.rest}, true)">⏱ ${ex.restLabel}</button>
+            </div>
+            <div class="flex gap-6 flex-wrap mt-6">
+              <span class="badge badge-muted">${ex.sets} × ${ex.reps}</span>
+              <span class="badge badge-blue">${ex.rir}</span>
+            </div>
+            <div class="set-row xs muted mt-10" style="text-align:center;">
+              <span>#</span><span>Peso (kg)</span><span>Reps</span><span>OK</span>
+            </div>
+            ${sets.map((s, idx) => `
+              <div class="set-row">
+                <div class="set-num">${idx + 1}</div>
+                <input type="number" step="0.5" inputmode="decimal" class="set-input" placeholder="kg"
+                       value="${s.w}" oninput="updateGymSet('${ex.id}', ${idx}, 'w', this.value)">
+                <input type="number" inputmode="numeric" class="set-input" placeholder="reps"
+                       value="${s.r}" oninput="updateGymSet('${ex.id}', ${idx}, 'r', this.value)">
+                <button class="set-check-btn ${s.done ? 'done' : ''}"
+                        onclick="toggleGymSetDone('${ex.id}', ${idx}, ${ex.rest})">✓</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      });
+
+      wrap.innerHTML = html;
+    }
+
+    function selectGymDay(idx) {
+      state.selectedGymDay = idx;
+      saveState();
+      renderGym();
+    }
+
+    function updateGymSet(exId, idx, field, val) {
+      state.gymSets[exId][idx][field] = val;
+      saveState();
+    }
+
+    function toggleGymSetDone(exId, idx, restSec) {
+      const set = state.gymSets[exId][idx];
+      set.done = !set.done;
+      saveState();
+      renderGym();
+      if (set.done) {
+        setTimer(restSec, true);
+      }
+    }
+
+    function clearDayChecks(dayIdx) {
+      const day = GYM_ROUTINES[dayIdx];
+      day.exercises.forEach(ex => {
+        if (state.gymSets[ex.id]) {
+          state.gymSets[ex.id] = state.gymSets[ex.id].map(s => ({ w: s.w, r: s.r, done: false }));
+        }
+      });
+      saveState();
+      renderGym();
+      showToast('Checks de series reiniciados (pesos conservados)');
+    }
+
+    /* =========================================================
+       PESTAÑA 4: PROGRESO, GRÁFICA SVG Y WHATSAPP
+       ========================================================= */
+    function getFormLiveAvg() {
+      const vals = ['prog-w1', 'prog-w2', 'prog-w3', 'prog-w4']
+        .map(id => parseFloat(document.getElementById(id).value))
+        .filter(v => !isNaN(v) && v > 0);
+      if (vals.length === 0) return null;
+      return +(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2);
+    }
+
+    function updateLiveAvg() {
+      const avg = getFormLiveAvg();
+      document.getElementById('prog-avg-display').value = avg !== null ? `${avg.toFixed(2)} kg` : 'Sin registro';
+    }
+
+    function saveWeeklyProgress() {
+      const weekVal = parseInt(document.getElementById('prog-week').value, 10);
+      const avgWeight = getFormLiveAvg();
+
+      if (isNaN(weekVal) || weekVal < 1) {
+        showToast('Ingresa un número de Semana válido');
+        return;
+      }
+      if (avgWeight === null) {
+        showToast('Ingresa al menos 1 pesaje en ayunas');
+        return;
+      }
+
+      const entry = {
+        id: 'w-' + Date.now(),
+        week: weekVal,
+        weight: avgWeight,
+        waist: parseFloat(document.getElementById('prog-waist').value) || null,
+        abd: parseFloat(document.getElementById('prog-abd').value) || null,
+        perf: document.getElementById('prog-perf').value || 'Se mantuvo',
+        adh: parseInt(document.getElementById('prog-adh').value, 10) || null,
+        hunger: parseInt(document.getElementById('prog-hunger').value, 10) || 5,
+        energy: parseInt(document.getElementById('prog-energy').value, 10) || 7,
+        sleep: parseInt(document.getElementById('prog-sleep').value, 10) || 7,
+        stress: parseInt(document.getElementById('prog-stress').value, 10) || 4,
+        notes: document.getElementById('prog-notes').value.trim(),
+        isBase: false
+      };
+
+      // Reemplaza si ya existe el mismo número de semana o agrega nuevo
+      state.weeklyLogs = state.weeklyLogs.filter(x => x.week !== weekVal);
+      state.weeklyLogs.push(entry);
+      state.weeklyLogs.sort((a, b) => a.week - b.week);
+      saveState();
+
+      // Limpiar campos numéricos para la próxima semana
+      ['prog-w1', 'prog-w2', 'prog-w3', 'prog-w4', 'prog-waist', 'prog-abd', 'prog-adh', 'prog-notes']
+        .forEach(id => document.getElementById(id).value = '');
+      updateLiveAvg();
+
+      renderProgreso();
+      showToast(`Semana ${weekVal} guardada (${avgWeight.toFixed(2)} kg)`);
+    }
+
+    function deleteWeeklyLog(id) {
+      state.weeklyLogs = state.weeklyLogs.filter(x => x.id !== id);
+      saveState();
+      renderProgreso();
+      showToast('Registro semanal eliminado');
+    }
+
+    function buildWhatsAppMessage() {
+      const realWeeks = state.weeklyLogs.filter(x => !x.isBase);
+      let data;
+
+      if (realWeeks.length > 0) {
+        const last = realWeeks[realWeeks.length - 1];
+        data = {
+          week: last.week,
+          weight: last.weight != null ? last.weight.toFixed(2) : 'Sin registro',
+          waist: last.waist != null ? last.waist : 'Sin registro',
+          abd: last.abd != null ? last.abd : 'Sin registro',
+          perf: last.perf || 'Sin registro',
+          adh: last.adh != null ? last.adh : 'Sin registro',
+          hunger: last.hunger != null ? last.hunger : 'Sin registro',
+          energy: last.energy != null ? last.energy : 'Sin registro',
+          sleep: last.sleep != null ? last.sleep : 'Sin registro',
+          stress: last.stress != null ? last.stress : 'Sin registro',
+          notes: last.notes ? last.notes : 'Sin registro'
+        };
+      } else {
+        // Toma los datos actuales del formulario si aún no ha guardado ninguna semana
+        const formAvg = getFormLiveAvg();
+        const wNum = document.getElementById('prog-week').value.trim();
+        const waist = document.getElementById('prog-waist').value.trim();
+        const abd = document.getElementById('prog-abd').value.trim();
+        const perf = document.getElementById('prog-perf').value;
+        const adh = document.getElementById('prog-adh').value.trim();
+        const notes = document.getElementById('prog-notes').value.trim();
+
+        data = {
+          week: wNum || 'Sin registro',
+          weight: formAvg !== null ? formAvg.toFixed(2) : 'Sin registro',
+          waist: waist || 'Sin registro',
+          abd: abd || 'Sin registro',
+          perf: perf || 'Sin registro',
+          adh: adh || 'Sin registro',
+          hunger: document.getElementById('prog-hunger').value || 'Sin registro',
+          energy: document.getElementById('prog-energy').value || 'Sin registro',
+          sleep: document.getElementById('prog-sleep').value || 'Sin registro',
+          stress: document.getElementById('prog-stress').value || 'Sin registro',
+          notes: notes || 'Sin registro'
+        };
+      }
+
+      return [
+        '*Revisión Semanal — Preparador Omar Mtz.*',
+        'Cliente: Carlos',
+        `Semana: ${data.week}`,
+        `Peso promedio: ${data.weight} kg`,
+        `Cintura / Abdomen: ${data.waist} cm / ${data.abd} cm`,
+        `Rendimiento gym: ${data.perf}`,
+        `Adherencia: ${data.adh}%`,
+        `Hambre: ${data.hunger}/10 | Energía: ${data.energy}/10`,
+        `Sueño: ${data.sleep}/10 | Estrés: ${data.stress}/10`,
+        `Comentarios: ${data.notes}`
+      ].join('\n');
+    }
+
+    function sendWhatsAppReview() {
+      const text = buildWhatsAppMessage();
+      const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyReviewReport() {
+      const text = buildWhatsAppMessage();
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Reporte copiado al portapapeles');
+      } catch (e) {
+        showToast('No se pudo copiar automáticamente');
+      }
+    }
+
+    function renderProgreso() {
+      const logs = state.weeklyLogs;
+      const latest = logs[logs.length - 1];
+      document.getElementById('chart-latest-badge').textContent = `${latest.weight.toFixed(1)} kg`;
+
+      // Autonumerar siguiente semana sugerida
+      const nextWeek = (latest.week || 0) + 1;
+      const weekInput = document.getElementById('prog-week');
+      if (!weekInput.value) {
+        weekInput.value = nextWeek;
+      }
+
+      renderWeightChart(logs);
+      renderWeeklyHistory(logs);
+    }
+
+    function renderWeightChart(logs) {
+      const box = document.getElementById('weight-chart-box');
+      const W = 340, H = 155, padL = 40, padR = 18, padT = 18, padB = 26;
+      const weights = logs.map(l => l.weight);
+      const minW = Math.min(...weights) - 1;
+      const maxW = Math.max(...weights) + 1;
+      const span = Math.max(2, maxW - minW);
+
+      const xPos = i => logs.length === 1 ? W / 2 : padL + (i / (logs.length - 1)) * (W - padL - padR);
+      const yPos = w => padT + ((maxW - w) / span) * (H - padT - padB);
+
+      const points = logs.map((l, i) => `${xPos(i).toFixed(1)},${yPos(l.weight).toFixed(1)}`).join(' ');
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" style="display:block;">`;
+
+      // Guías horizontales
+      for (let i = 0; i <= 2; i++) {
+        const val = maxW - (i / 2) * span;
+        const y = yPos(val);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-width="1" />`;
+        svg += `<text x="${padL - 6}" y="${y + 4}" fill="#8e8e93" font-size="10" text-anchor="end">${val.toFixed(1)}</text>`;
+      }
+
+      // Línea de evolución
+      if (logs.length > 1) {
+        svg += `<polyline fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${points}" />`;
+      }
+
+      // Puntos y etiquetas
+      logs.forEach((l, i) => {
+        const cx = xPos(i);
+        const cy = yPos(l.weight);
+        svg += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#38bdf8" stroke="#000000" stroke-width="1.5" />`;
+        svg += `<text x="${cx}" y="${H - 6}" fill="#8e8e93" font-size="10" text-anchor="middle">S${l.week}</text>`;
+      });
+
+      svg += '</svg>';
+      box.innerHTML = svg;
+    }
+
+    function renderWeeklyHistory(logs) {
+      const container = document.getElementById('weekly-history-container');
+      container.innerHTML = [...logs].reverse().map(l => `
+        <div class="card-sub mb-8">
+          <div class="flex-between">
+            <strong>Semana ${l.week} ${l.isBase ? '<span class="badge badge-muted">Referencia</span>' : ''}</strong>
+            <div class="flex items-center gap-8">
+              <strong class="text-green">${l.weight.toFixed(2)} kg</strong>
+              ${!l.isBase ? `<button class="btn btn-sm btn-danger" style="min-height:28px; padding:4px 8px;" onclick="deleteWeeklyLog('${l.id}')">✕</button>` : ''}
+            </div>
+          </div>
+          ${!l.isBase ? `
+            <div class="xs muted mt-6">
+              Cintura: ${l.waist ?? '—'} cm · Abdomen: ${l.abd ?? '—'} cm · Gym: <strong class="soft">${l.perf}</strong> · Adh: ${l.adh ?? '—'}%
+            </div>
+            <div class="xs muted mt-4">
+              Hambre: ${l.hunger}/10 · Energía: ${l.energy}/10 · Sueño: ${l.sleep}/10 · Estrés: ${l.stress}/10
+            </div>
+            ${l.notes ? `<div class="xs soft mt-6">"${l.notes}"</div>` : ''}
+          ` : `<div class="xs muted mt-4">${l.notes}</div>`}
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================
+       RESPALDO JSON (EXPORTAR / IMPORTAR)
+       ========================================================= */
+    function exportBackupJSON() {
+      try {
+        const str = JSON.stringify(state, null, 2);
+        const blob = new Blob([str], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `respaldo_carlos_${getTodayDateKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Respaldo JSON exportado');
+      } catch (e) {
+        showToast('Error al exportar respaldo');
+      }
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.weeklyLogs)) {
+            throw new Error('Estructura inválida');
+          }
+          state = Object.assign(getDefaultState(), parsed);
+          saveState();
+          renderInicio();
+          renderDieta();
+          renderGym();
+          renderProgreso();
+          showToast('Respaldo restaurado con éxito');
+        } catch (err) {
+          showToast('Archivo JSON inválido');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    /* =========================================================
+       INICIALIZACIÓN
+       ========================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderInicio();
+      renderDieta();
+      renderGym();
+      renderProgreso();
+      updateTimerDisplay();
+    });
+  </script>
+</body>
+</html>
