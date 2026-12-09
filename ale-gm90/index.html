@@ -1,1 +1,2971 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ale GalMor" />
+  <meta name="theme-color" content="#000000" />
+  <title>Ale GalMor · Plan Fit v3.2</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface-1: linear-gradient(165deg, #16161b 0%, #111114 100%);
+      --surface-2: #18181c;
+      --surface-3: #202026;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --top-glow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --text: #ffffff;
+      --muted: #9a9aa4;
+      --dim: #63636c;
 
+      --pink: #FA114F;
+      --pink-soft: rgba(250, 17, 79, 0.14);
+      --green: #92E82A;
+      --green-soft: rgba(146, 232, 42, 0.14);
+      --cyan: #00D4FF;
+      --cyan-soft: rgba(0, 212, 255, 0.14);
+      --orange: #FF9F0A;
+      --orange-soft: rgba(255, 159, 10, 0.14);
+      --purple: #BF5AF2;
+      --purple-soft: rgba(191, 90, 242, 0.14);
+      --mint: #30D158;
+      --gold: #FFD60A;
+      --whatsapp: #25D366;
+
+      /* Escala tipográfica estricta 5 niveles */
+      --fs-xl: 28px;
+      --fs-lg: 17px;
+      --fs-md: 15px;
+      --fs-sm: 13px;
+      --fs-xs: 11px;
+
+      --r-xl: 24px;
+      --r-lg: 20px;
+      --r-md: 15px;
+      --r-sm: 11px;
+      --font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: var(--fs-md);
+      line-height: 1.4;
+      min-height: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(94px + env(safe-area-inset-bottom));
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 16px 24px;
+    }
+
+    /* Tipografía estricta */
+    .t-xl { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; }
+    .t-lg { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.015em; line-height: 1.24; }
+    .t-md { font-size: var(--fs-md); font-weight: 500; line-height: 1.35; }
+    .t-sm { font-size: var(--fs-sm); color: var(--muted); line-height: 1.38; }
+    .t-xs { font-size: var(--fs-xs); color: var(--muted); letter-spacing: 0.02em; line-height: 1.3; }
+    .t-caps { text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Superficies OLED Premium */
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-glow), 0 10px 30px rgba(0, 0, 0, 0.45);
+      border-radius: var(--r-xl);
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-hero {
+      background: radial-gradient(120% 90% at 10% 0%, rgba(250, 17, 79, 0.08) 0%, rgba(0, 212, 255, 0.04) 45%, #121215 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: var(--top-glow), 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .card-sub {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-glow);
+      border-radius: var(--r-md);
+      padding: 12px;
+    }
+
+    .row { display: flex; align-items: center; gap: 10px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .col { display: flex; flex-direction: column; gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    /* Header */
+    .top-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-top: 4px;
+    }
+
+    .date-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(255, 159, 10, 0.2), rgba(255, 214, 10, 0.08));
+      border: 1px solid rgba(255, 159, 10, 0.4);
+      box-shadow: var(--top-glow);
+      color: var(--orange);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease;
+    }
+    .streak-pill:active { transform: scale(0.95); }
+    .shield-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    /* Botones */
+    button {
+      font-family: var(--font);
+      border: none;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+      font-size: var(--fs-md);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: var(--fs-md);
+      font-weight: 600;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: #ffffff; color: #000000; }
+    .btn-green { background: var(--green); color: #000000; font-weight: 700; }
+    .btn-pink { background: var(--pink); color: #ffffff; font-weight: 600; }
+    .btn-whatsapp { background: var(--whatsapp); color: #000000; font-weight: 700; }
+    .btn-ghost {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-glow);
+      color: var(--text);
+    }
+    .btn-sm { padding: 8px 12px; border-radius: 12px; font-size: var(--fs-sm); font-weight: 600; }
+    .btn-xs { padding: 5px 10px; border-radius: 9px; font-size: var(--fs-xs); font-weight: 600; }
+    .btn-full { width: 100%; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e6e6ee;
+      white-space: nowrap;
+    }
+    .pill-pink { background: var(--pink-soft); border-color: rgba(250,17,79,0.4); color: #ff6b93; }
+    .pill-green { background: var(--green-soft); border-color: rgba(146,232,42,0.4); color: var(--green); }
+    .pill-cyan { background: var(--cyan-soft); border-color: rgba(0,212,255,0.4); color: var(--cyan); }
+    .pill-orange { background: var(--orange-soft); border-color: rgba(255,159,10,0.4); color: var(--orange); }
+
+    /* Hero Anillos Apple Fitness */
+    .hero-rings-grid {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-svg-box {
+      width: 164px;
+      height: 164px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-center-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .ring-fg {
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-metrics {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+    .hero-metric-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-left: 10px;
+      border-left: 3px solid transparent;
+    }
+    .hero-metric-block.m-pink { border-left-color: var(--pink); }
+    .hero-metric-block.m-green { border-left-color: var(--green); }
+    .hero-metric-block.m-cyan { border-left-color: var(--cyan); }
+
+    /* Tira semanal integrada */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .week-day-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 2px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .week-day-btn:active { transform: scale(0.94); }
+    .week-day-btn.today {
+      background: rgba(0, 212, 255, 0.1);
+      border-color: rgba(0, 212, 255, 0.45);
+    }
+    .week-day-btn.yesterday {
+      border-color: rgba(255, 159, 10, 0.35);
+    }
+
+    /* Barras de progreso */
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Barra segmentada líquida de hidratación */
+    .water-segments {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      margin: 10px 0;
+    }
+    .water-seg {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(0, 212, 255, 0.14);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .water-seg.filled {
+      background: var(--cyan);
+      box-shadow: 0 0 8px rgba(0, 212, 255, 0.45);
+    }
+
+    /* Tarjeta de comida explícita en Resumen */
+    .meal-summary-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-glow);
+      border-radius: var(--r-md);
+      padding: 12px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .meal-summary-card.done {
+      border-color: rgba(250, 17, 79, 0.42);
+      background: linear-gradient(160deg, rgba(250, 17, 79, 0.09), rgba(24, 24, 28, 0.96));
+    }
+    .meal-check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: var(--fs-sm);
+      font-weight: 800;
+      transition: all 0.16s ease;
+    }
+    .meal-summary-card.done .meal-check-btn {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(250, 17, 79, 0.45);
+    }
+    .ab-mini {
+      display: inline-flex;
+      background: #0b0b0e;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .ab-mini button {
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .ab-mini button.active {
+      background: #2b2b33;
+      color: #ffffff;
+    }
+
+    /* Bento Grid Hidratación + Pasos */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .bento-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-glow);
+      border-radius: var(--r-xl);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bento-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .bento-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+    }
+    .bento-btn:active { transform: scale(0.95); background: var(--surface-3); }
+
+    /* Checklist estándar */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .check-row.done {
+      border-color: rgba(146, 232, 42, 0.38);
+      background: rgba(146, 232, 42, 0.06);
+    }
+    .check-row.done-pink {
+      border-color: rgba(250, 17, 79, 0.38);
+      background: rgba(250, 17, 79, 0.06);
+    }
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: var(--fs-xs);
+      font-weight: 800;
+    }
+    .check-row.done .check-circle {
+      background: var(--green);
+      border-color: var(--green);
+      color: #000000;
+    }
+    .check-row.done-pink .check-circle {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #ffffff;
+    }
+
+    /* Segmented control iOS */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #0a0a0d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+      margin: 10px 0 12px;
+    }
+    .seg-btn {
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .seg-btn.active {
+      background: #27272f;
+      color: #ffffff;
+    }
+
+    /* Ingredientes */
+    .ing-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 6px;
+      font-size: var(--fs-sm);
+      color: #ececf2;
+    }
+    .ing-item.touchable { cursor: pointer; }
+    .ing-item.touchable:active { background: var(--surface-3); }
+    .equiv-badge {
+      flex-shrink: 0;
+      font-size: var(--fs-xs);
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(0, 212, 255, 0.28);
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-weight: 700;
+    }
+
+    /* Inputs */
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      background: #0a0a0d;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-family: var(--font);
+      font-size: var(--fs-md);
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--cyan); }
+
+    /* Gym */
+    .ex-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-glow);
+      border-radius: var(--r-xl);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .ex-tools {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .ex-tool-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: #e8e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .ex-tool-btn:active { background: var(--surface-3); }
+    .note-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 6px var(--gold);
+      display: inline-block;
+    }
+    .set-grid {
+      display: grid;
+      grid-template-columns: 30px 1fr 1fr 62px 36px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .set-grid input {
+      padding: 8px 5px;
+      text-align: center;
+      font-size: var(--fs-sm);
+      border-radius: 10px;
+    }
+    .set-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--dim);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .set-check.done {
+      background: var(--green);
+      border-color: var(--green);
+      color: #000000;
+    }
+    .pr-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 214, 10, 0.16);
+      border: 1px solid rgba(255, 214, 10, 0.45);
+      color: var(--gold);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .prog-banner {
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.22);
+      color: #ccf3ff;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: var(--fs-xs);
+      margin-bottom: 10px;
+    }
+
+    /* Dynamic Island */
+    .island-timer {
+      position: fixed;
+      top: calc(10px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-130px);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: rgba(18, 18, 22, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 10px 14px;
+      z-index: 90;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .island-timer.show { transform: translateX(-50%) translateY(0); }
+
+    /* Medallas */
+    .medals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .medal-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      box-shadow: var(--top-glow);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .medal-card:active { transform: scale(0.97); }
+    .medal-card.unlocked {
+      border-color: rgba(255, 214, 10, 0.38);
+      background: linear-gradient(155deg, rgba(255, 214, 10, 0.11), rgba(24, 24, 28, 0.94));
+    }
+    .medal-card.locked { opacity: 0.62; }
+
+    /* Tab bar Glassmorphism */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(12, 12, 15, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
+      z-index: 80;
+    }
+    .tab-bar-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 2px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+    }
+    .tab-btn.active { color: #ffffff; }
+    .tab-icon { font-size: 19px; line-height: 1.1; }
+
+    /* Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: rgba(20, 20, 24, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 26px 26px 0 0;
+      padding: 12px 18px calc(24px + env(safe-area-inset-bottom));
+      animation: slideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 auto 14px;
+    }
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fs-sm);
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(88px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(28, 28, 34, 0.96);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Discos */
+    .barbell-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 18px 8px;
+      background: #09090b;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 12px 0;
+      min-height: 92px;
+      overflow-x: auto;
+    }
+    .bar-sleeve { height: 12px; width: 34px; background: #6c6c75; border-radius: 4px; }
+    .plate {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #000000;
+      padding: 0 5px;
+      min-width: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .footer-sign {
+      text-align: center;
+      padding: 18px 0 8px;
+      font-size: var(--fs-xs);
+      color: var(--dim);
+    }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Island Cronómetro de Descanso -->
+  <div id="islandTimer" class="island-timer" aria-live="polite">
+    <div class="row" style="gap:10px;">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);"></div>
+      <div>
+        <div class="t-xs t-caps" style="color:var(--green);">Descanso</div>
+        <div id="islandTimeText" class="t-lg num">01:30</div>
+      </div>
+    </div>
+    <div class="row" style="gap:6px;">
+      <button class="btn-xs btn-ghost" onclick="adjustRestTimer(-15)">-15s</button>
+      <button class="btn-xs btn-ghost" onclick="adjustRestTimer(15)">+15s</button>
+      <button id="islandPauseBtn" class="btn-xs btn-ghost" onclick="togglePauseRestTimer()">Pausa</button>
+      <button class="btn-xs btn-pink" onclick="stopRestTimer()">Saltar</button>
+    </div>
+  </div>
+
+  <!-- Contenedor principal -->
+  <main class="app-shell">
+    <section id="view-resumen" class="tab-view active"></section>
+    <section id="view-dieta" class="tab-view"></section>
+    <section id="view-gym" class="tab-view"></section>
+    <section id="view-diario" class="tab-view"></section>
+    <section id="view-progreso" class="tab-view"></section>
+  </main>
+
+  <!-- Barra de navegación inferior fija -->
+  <nav class="tab-bar" aria-label="Navegación principal">
+    <div class="tab-bar-inner">
+      <button class="tab-btn active" data-tab="resumen" onclick="switchTab('resumen')">
+        <span class="tab-icon">◎</span><span>Resumen</span>
+      </button>
+      <button class="tab-btn" data-tab="dieta" onclick="switchTab('dieta')">
+        <span class="tab-icon">🥗</span><span>Dieta</span>
+      </button>
+      <button class="tab-btn" data-tab="gym" onclick="switchTab('gym')">
+        <span class="tab-icon">🏋️</span><span>Gym</span>
+      </button>
+      <button class="tab-btn" data-tab="diario" onclick="switchTab('diario')">
+        <span class="tab-icon">📅</span><span>Diario</span>
+      </button>
+      <button class="tab-btn" data-tab="progreso" onclick="switchTab('progreso')">
+        <span class="tab-icon">📈</span><span>Progreso</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hoja deslizable universal (Bottom Sheet) -->
+  <div id="sheetBackdrop" class="sheet-backdrop" onclick="handleBackdropClick(event)">
+    <div class="sheet-panel" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="row-between" style="margin-bottom:12px;">
+        <div id="sheetTitle" class="t-lg">Detalle</div>
+        <button class="sheet-close" onclick="closeSheet()" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ============================================================
+       1. CONFIGURACIÓN Y PLAN APROBADO — ALE GALMOR (v3.2)
+       ============================================================ */
+    const STORAGE_KEY = "omar_mtz_plan_ale_galmor";
+    const WA_PHONE = "525563583530";
+
+    const CLIENT = {
+      name: "Ale GalMor",
+      coach: "Preparador Fisico y Mental Omar Mtz",
+      signature: "©Preparador Fisico y Mental Omar Mtz",
+      baseline: {
+        weight: 61.4,
+        waist: 78,
+        abdomen: 85,
+        hip: 94,
+        thigh: 54,
+        bodyFat: 26.8,
+        targetFat: 20
+      },
+      goals: {
+        kcal: 1700,
+        protein: 138,
+        carbs: 166,
+        fat: 54,
+        fiber: 28,
+        waterMl: 2800,
+        steps: 8000,
+        bikeMin: 50
+      }
+    };
+
+    const SUPPLEMENTS = [
+      { id: "whey", name: "Proteína Whey (concentrada o aislada)", detail: "1 scoop (30 g) — integrada en Comida 3" },
+      { id: "creatina", name: "Creatina Monohidratada", detail: "5 g diarios a cualquier hora" },
+      { id: "cafeina", name: "Cafeína (opcional)", detail: "1 taza café negro (100–200 mg) antes de las 4:00 PM" },
+      { id: "sueno", name: "Sueño reparador", detail: "7 a 8 horas nocturnas para recuperación y control de apetito" }
+    ];
+
+    const EQUIVALENCES = {
+      proteina: {
+        title: "Proteína magra (~30–34 g P)",
+        items: [
+          "150 g de pechuga de pollo sin piel (en crudo)",
+          "150 g de bistec de res magro —pulpa negra, bola o cuete— (en crudo)",
+          "150 g de filete de tilapia, mojarra o basa (en crudo)",
+          "150 g de lomo de cerdo sin grasa (en crudo)",
+          "1.5 latas de atún en agua drenadas (~140 g peso drenado)"
+        ]
+      },
+      carbos: {
+        title: "Carbohidratos (~25–28 g C)",
+        items: [
+          "2 tortillas de maíz (60 g listas)",
+          "100 g de arroz blanco o integral ya cocido (~½ taza)",
+          "150 g de papa blanca o camote (en crudo)",
+          "3 tostadas de maíz horneadas (~36 g, ej. Saníssimo/Salmas)",
+          "40 g de avena en hojuelas (en crudo)",
+          "¾ taza de frijoles o lentejas de la olla cocidos escurridos",
+          "3 tortitas de arroz inflado natural (~24 g)"
+        ]
+      },
+      fruta: {
+        title: "Fruta (~20–23 g C)",
+        items: [
+          "1 plátano mediano (100 g pelado en crudo)",
+          "1 manzana mediana (160 g en crudo)",
+          "2 tazas de papaya, melón o sandía",
+          "1.5 tazas de fresas frescas",
+          "2 mandarinas o guayabas medianas"
+        ]
+      },
+      grasas: {
+        title: "Grasas saludables (~8–9 g G)",
+        items: [
+          "60 g de aguacate (⅓ pieza mediana)",
+          "2 cditas de aceite de oliva o aguacate (9–10 ml)",
+          "15 g de almendras, nueces o cacahuate natural",
+          "1 cda rasa de crema de cacahuate natural sin azúcar (15–18 g)"
+        ]
+      },
+      huevos: {
+        title: "Huevos y claras",
+        items: [
+          "1 huevo entero + 120 g de claras crudas",
+          "180 g de claras crudas + 1 cdita de aceite de oliva/aguacate",
+          "100 g de pechuga de pollo cruda + 1 cdita de aceite"
+        ]
+      },
+      whey: {
+        title: "Proteína Whey (1 scoop / 30 g)",
+        items: [
+          "1 scoop (30 g) de Proteína Whey concentrada o aislada",
+          "120 g de pechuga de pollo sin piel (en crudo)",
+          "1.5 latas de atún en agua drenadas",
+          "220 g de claras cocidas"
+        ]
+      },
+      lacteos: {
+        title: "Lácteos ligeros",
+        items: [
+          "100 g de yogur griego natural sin azúcar (~½ taza escasa)",
+          "200 ml de leche descremada",
+          "80 g de queso cottage bajo en grasa"
+        ]
+      }
+    };
+
+    const MEALS = [
+      {
+        id: "m1",
+        label: "Comida 1 · Desayuno",
+        timing: "Primera comida del día",
+        macros: { kcal: 435, p: 32, c: 41, g: 15.5, f: 6 },
+        A: {
+          title: "Huevos a la mexicana con frijoles",
+          items: [
+            { text: "2 huevos enteros + 120 g claras (en crudo, ~3–4 claras)", equiv: "huevos" },
+            { text: "2 tortillas de maíz (60 g listas)", equiv: "carbos" },
+            { text: "⅓ taza frijoles de la olla (60 g cocidos escurridos)", equiv: "carbos" },
+            { text: "1 cdita aceite oliva/aguacate (5 ml)", equiv: "grasas" },
+            { text: "Verdura libre: jitomate, cebolla, espinaca o nopales", equiv: null }
+          ]
+        },
+        B: {
+          title: "Hot cakes o avena proteica con fruta",
+          items: [
+            { text: "45 g avena en hojuelas (en crudo, ½ taza)", equiv: "carbos" },
+            { text: "1 huevo entero + 150 g claras (en crudo, ~4–5 claras)", equiv: "huevos" },
+            { text: "15 g crema de cacahuate natural sin azúcar (1 cda rasa)", equiv: "grasas" },
+            { text: "120 g fresas (1 taza) o ½ manzana picada + canela y vainilla", equiv: "fruta" }
+          ]
+        }
+      },
+      {
+        id: "m2",
+        label: "Comida 2 · Comida fuerte",
+        timing: "Plato principal del mediodía",
+        macros: { kcal: 540, p: 42, c: 56, g: 16, f: 9 },
+        A: {
+          title: "Pollo a la plancha con arroz y aguacate",
+          items: [
+            { text: "150 g pechuga de pollo sin piel (en crudo; ~115 g cocida)", equiv: "proteina" },
+            { text: "150 g arroz blanco o integral (ya cocido, ~¾ taza; 50 g en crudo)", equiv: "carbos" },
+            { text: "⅓ taza frijoles de la olla (60 g cocidos)", equiv: "carbos" },
+            { text: "60 g aguacate (⅓ pza mediana) + 1 cdita aceite (4 ml)", equiv: "grasas" },
+            { text: "2 tazas verduras (brócoli, calabacita, chayote o ensalada)", equiv: null }
+          ]
+        },
+        B: {
+          title: "Bistec magro con papa y tortillas",
+          items: [
+            { text: "150 g bistec de res magro pulpa negra/bola/cuete (en crudo; ~115 g cocido)", equiv: "proteina" },
+            { text: "160 g papa blanca o camote (en crudo, ~1 pza grande hervida o en airfryer)", equiv: "carbos" },
+            { text: "2 tortillas de maíz (60 g listas)", equiv: "carbos" },
+            { text: "50 g aguacate (¼ pza grande) + ½ cdita aceite (2.5 ml)", equiv: "grasas" },
+            { text: "2 tazas nopales asados, pico de gallo o ensalada verde", equiv: null }
+          ]
+        }
+      },
+      {
+        id: "m3",
+        label: "Comida 3 · Colación con Proteína Whey",
+        timing: "60–90 min pre o post entreno",
+        macros: { kcal: 300, p: 31, c: 31, g: 6.5, f: 5 },
+        A: {
+          title: "Bowl o licuado de proteína",
+          items: [
+            { text: "1 scoop (30 g) Proteína Whey (concentrada o aislada)", equiv: "whey" },
+            { text: "100 g yogur griego natural sin azúcar (~½ taza escasa) o 200 ml leche descremada", equiv: "lacteos" },
+            { text: "1 plátano mediano (100 g pelado en crudo) o 1 manzana mediana (160 g)", equiv: "fruta" },
+            { text: "8 g almendras o nueces (~6 piezas) + agua/hielo", equiv: "grasas" }
+          ]
+        },
+        B: {
+          title: "Shaker portátil + snack sin licuadora",
+          items: [
+            { text: "1 scoop (30 g) Proteína Whey en agua fría/hielo", equiv: "whey" },
+            { text: "3 tortitas de arroz inflado natural (~24 g) o 2 tostadas horneadas (~24 g)", equiv: "carbos" },
+            { text: "10 g crema de cacahuate natural (2 cditas rasas)", equiv: "grasas" },
+            { text: "½ taza fresas o 1 mandarina/guayaba chica (~80 g)", equiv: "fruta" }
+          ]
+        }
+      },
+      {
+        id: "m4",
+        label: "Comida 4 · Cena",
+        timing: "Cena ligera alta en proteína",
+        macros: { kcal: 445, p: 35, c: 41, g: 15, f: 8 },
+        A: {
+          title: "Tostadas de atún en 5 min",
+          items: [
+            { text: "1.5 latas atún en agua drenadas (~140 g peso drenado) o 130 g pechuga de pollo en crudo", equiv: "proteina" },
+            { text: "3 tostadas de maíz horneadas (~36 g)", equiv: "carbos" },
+            { text: "75 g aguacate (½ pza chica)", equiv: "grasas" },
+            { text: "1 taza papaya o fresas (~140 g)", equiv: "fruta" },
+            { text: "Pepino, jitomate, cebolla, cilantro y limón", equiv: null }
+          ]
+        },
+        B: {
+          title: "Tacos ligeros de pescado o pollo",
+          items: [
+            { text: "150 g filete tilapia/mojarra/basa (en crudo; ~115 g cocido) o 120 g pollo en crudo", equiv: "proteina" },
+            { text: "3 tortillas de maíz (90 g listas)", equiv: "carbos" },
+            { text: "60 g aguacate (⅓ pza mediana) + ½ cdita aceite (2.5 ml)", equiv: "grasas" },
+            { text: "1.5 tazas verduras a la plancha (calabacita, pimiento, cebolla o ensalada de col con limón)", equiv: null }
+          ]
+        }
+      }
+    ];
+
+    const GROCERY_LIST = [
+      {
+        cat: "Proteínas ($480 – $610 MXN)",
+        items: [
+          "1 kg pechuga de pollo sin piel",
+          "500 g bistec de res magro (pulpa negra, bola o cuete)",
+          "500 g filete de tilapia o basa",
+          "1 cartera de 30 huevos (enteros + claras)",
+          "6 latas de atún en agua",
+          "1 bote de yogur griego natural sin azúcar (500–900 g)"
+        ]
+      },
+      {
+        cat: "Carbohidratos ($150 – $210 MXN)",
+        items: [
+          "1 kg tortillas de maíz",
+          "500 g arroz blanco o integral",
+          "500 g frijol crudo",
+          "800 g papa blanca o camote",
+          "500 g avena en hojuelas",
+          "1 paquete de tostadas horneadas",
+          "1 paquete de tortitas de arroz inflado"
+        ]
+      },
+      {
+        cat: "Frutas y verduras ($220 – $290 MXN)",
+        items: [
+          "1 kg plátano o manzana",
+          "1 papaya o 500 g fresas",
+          "1 kg jitomate + 500 g cebolla",
+          "1 kg calabacita, brócoli o nopales",
+          "1 pepino + 500 g limones",
+          "5–6 aguacates medianos"
+        ]
+      },
+      {
+        cat: "Despensa y Whey ($190 – $260 MXN)",
+        items: [
+          "Aceite de oliva o aguacate",
+          "Crema de cacahuate natural sin azúcar",
+          "Almendras o nueces naturales",
+          "Proteína Whey (7 scoops/semana)"
+        ]
+      }
+    ];
+
+    const SESSIONS = [
+      {
+        id: "s1",
+        dayIdx: 1,
+        short: "Lun · Glúteo/Femoral",
+        title: "Día 1 — Glúteo y Femoral (Tren Inferior A)",
+        focus: "5 ejercicios · 16 series · Énfasis cadera y cadena posterior",
+        type: "gym",
+        exercises: [
+          { id: "hip_thrust", name: "Hip Thrust con barra (o máquina)", sets: 4, reps: "8-10", repMax: 10, rest: 150, rir: "1-2", tech: "Pausa de 1 s arriba con retroversión pélvica y barbilla al pecho.", alts: ["Hip Thrust en máquina", "Puente de glúteo en Smith"] },
+          { id: "rdl", name: "Peso muerto rumano con barra o mancuernas", sets: 3, reps: "8-10", repMax: 10, rest: 150, rir: "1-2", tech: "Empujar cadera atrás, bajar hasta debajo de rodilla manteniendo espalda neutra.", alts: ["Peso muerto rumano en Smith", "Pull-through pesado en polea"] },
+          { id: "curl_fem_acostado", name: "Curl femoral acostado en máquina", sets: 3, reps: "10-12", repMax: 12, rest: 90, rir: "1", tech: "Cadera pegada al banco, fase excéntrica controlada de 2–3 s.", alts: ["Curl femoral sentado", "Curl femoral con mancuerna"] },
+          { id: "bulgara", name: "Sentadilla búlgara con mancuernas (énfasis glúteo)", sets: 3, reps: "10-12/lado", repMax: 12, rest: 120, rir: "1-2", tech: "Torso ligeramente inclinado al frente, paso medio-largo.", alts: ["Búlgara en Smith", "Zancada atrás con mancuernas"] },
+          { id: "abduccion", name: "Abducción de cadera en máquina", sets: 3, reps: "12-15", repMax: 15, rest: 90, rir: "0-1", tech: "Pausa de 1 s en apertura máxima, torso ligeramente inclinado adelante.", alts: ["Abducción en polea baja", "Caminata lateral con banda pesada"] }
+        ]
+      },
+      {
+        id: "s2",
+        dayIdx: 2,
+        short: "Mar · Bici 50 min",
+        title: "Martes — Solo Bicicleta 50 min (Zona 2)",
+        focus: "Cardio Zona 2 conversacional · Sin pesas · Recuperación activa",
+        type: "cardio",
+        targetMin: 50,
+        desc: "Ritmo moderado y conversacional (Zona 2), sin pesas. Favorece la recuperación muscular de piernas y optimiza la oxidación de grasa."
+      },
+      {
+        id: "s3",
+        dayIdx: 3,
+        short: "Mié · Superior A",
+        title: "Día 2 — Tren Superior A + Core",
+        focus: "6 ejercicios · 18 series · Espalda, pecho, hombro, brazo y core",
+        type: "gym",
+        exercises: [
+          { id: "jalon_pecho", name: "Jalón al pecho en polea (agarre prono medio)", sets: 3, reps: "8-12", repMax: 12, rest: 120, rir: "1-2", tech: "Llevar codos hacia la cadera manteniendo el pecho alto.", alts: ["Dominadas asistidas", "Jalón unilateral en polea"] },
+          { id: "press_inclinado", name: "Press inclinado con mancuernas (30°)", sets: 3, reps: "8-12", repMax: 12, rest: 120, rir: "1-2", tech: "Bajada controlada, codos a 45° respecto al torso.", alts: ["Press inclinado máquina", "Press inclinado Smith"] },
+          { id: "remo_polea", name: "Remo en polea baja o máquina con apoyo", sets: 3, reps: "10-12", repMax: 12, rest: 105, rir: "1-2", tech: "Retracción escapular con pausa de 1 s atrás.", alts: ["Remo con mancuerna en banco", "Remo T con apoyo"] },
+          { id: "lat_mancuernas", name: "Elevaciones laterales con mancuernas o polea", sets: 3, reps: "12-15", repMax: 15, rest: 90, rir: "0-1", tech: "Subir en plano escapular sin encoger trapecios.", alts: ["Elevación lateral máquina", "Elevación lateral polea baja"] },
+          { id: "biserie_brazo", name: "Biserie: Curl bíceps mancuernas + Extensión tríceps cuerda", sets: 3, reps: "10-12 c/u", repMax: 12, rest: 90, rir: "1", tech: "Control total en ambos ejercicios sin balanceo.", alts: ["Curl polea + Press francés", "Curl barra Z + Extensión barra"] },
+          { id: "crunch_polea", name: "Crunch en polea alta con cuerda (Core)", sets: 3, reps: "12-15", repMax: 15, rest: 60, rir: "1-2", tech: "Flexionar columna dorsal/abdominal sin jalar solo con la cadera.", alts: ["Crunch en máquina", "Elevación de rodillas colgada"] }
+        ]
+      },
+      {
+        id: "s4",
+        dayIdx: 4,
+        short: "Jue · Cuádriceps",
+        title: "Día 3 — Cuádriceps y Glúteo (Tren Inferior B)",
+        focus: "5 ejercicios · 17 series · Enfoque cuádriceps, glúteo y pantorrilla",
+        type: "gym",
+        exercises: [
+          { id: "sentadilla", name: "Sentadilla Hack, Smith o Libre con barra", sets: 4, reps: "6-10", repMax: 10, rest: 165, rir: "1-2", tech: "Profundidad controlada, rodillas alineadas con puntas de los pies.", alts: ["Sentadilla péndulo", "Sentadilla Goblet talones elevados"] },
+          { id: "prensa_45", name: "Prensa de piernas 45° (pies posición media-baja)", sets: 3, reps: "10-12", repMax: 12, rest: 120, rir: "1-2", tech: "Rango máximo sin despegar la zona lumbar del respaldo.", alts: ["Prensa horizontal", "Búlgara énfasis cuádriceps"] },
+          { id: "zancadas", name: "Zancadas caminando o estáticas en Smith", sets: 3, reps: "10-12/lado", repMax: 12, rest: 120, rir: "1-2", tech: "Empujar firmemente desde el talón de la pierna delantera.", alts: ["Split Squat mancuernas", "Step-up bajo"] },
+          { id: "ext_cuad", name: "Extensión de cuádriceps en máquina", sets: 3, reps: "12-15", repMax: 15, rest: 90, rir: "0-1", tech: "Pausa de 1 s arriba y bajada lenta controlada.", alts: ["Extensión unilateral máquina", "Sissy Squat asistida"] },
+          { id: "talones", name: "Elevación de talones de pie o en prensa", sets: 4, reps: "12-15", repMax: 15, rest: 90, rir: "0-1", tech: "Pausa de 1 s abajo en estiramiento y 1 s arriba.", alts: ["Pantorrilla en Smith", "Pantorrilla sentado"] }
+        ]
+      },
+      {
+        id: "s5",
+        dayIdx: 5,
+        short: "Vie · Superior B",
+        title: "Día 4 — Tren Superior B (Estética Espalda/Hombro) + Core",
+        focus: "6 ejercicios · 18 series · Opcional si entrena 5 días",
+        type: "gym",
+        exercises: [
+          { id: "jalon_neutro", name: "Jalón al pecho agarre neutro cerrado", sets: 3, reps: "10-12", repMax: 12, rest: 120, rir: "1-2", tech: "Estirar bien los dorsales arriba sin encoger hombros.", alts: ["Jalón supino", "Pullover en polea alta"] },
+          { id: "press_militar", name: "Press militar con mancuernas sentado", sets: 3, reps: "8-12", repMax: 12, rest: 120, rir: "1-2", tech: "Core firme y espalda completamente apoyada.", alts: ["Press hombro máquina", "Press militar Smith"] },
+          { id: "remo_unilateral", name: "Remo unilateral con mancuerna o máquina", sets: 3, reps: "10-12/lado", repMax: 12, rest: 90, rir: "1-2", tech: "Llevar la mancuerna en diagonal hacia la cadera.", alts: ["Remo unilateral polea", "Remo convergente"] },
+          { id: "face_pull", name: "Face Pull en polea alta con cuerda", sets: 3, reps: "12-15", repMax: 15, rest: 90, rir: "1-2", tech: "Enfoque en hombro posterior y postura, llevar cuerda hacia la frente.", alts: ["Peck Deck inverso", "Pájaros mancuernas inclinado"] },
+          { id: "lat_polea", name: "Elevaciones laterales en polea", sets: 3, reps: "12-15", repMax: 15, rest: 60, rir: "0-1", tech: "Tensión constante en el deltoide lateral.", alts: ["Elevaciones laterales mancuernas", "Elevaciones laterales máquina"] },
+          { id: "plancha", name: "Plancha frontal con retroversión pélvica (o Dead Bug)", sets: 3, reps: "40-50 s", repMax: 50, rest: 60, rir: "1-2", tech: "Abdomen contraído sin hundir la zona lumbar.", alts: ["Dead Bug controlado", "Pallof Press en polea"] }
+        ]
+      },
+      {
+        id: "s6",
+        dayIdx: 6,
+        short: "Sáb · Glúteo C",
+        title: "Día 5 — Especialización Glúteo y Cadena Posterior (Tren Inferior C)",
+        focus: "5 ejercicios · 15 series · Glúteo máximo, medio e isquios",
+        type: "gym",
+        exercises: [
+          { id: "pm_sumo", name: "Peso muerto sumo con barra o mancuerna pesada", sets: 3, reps: "8-10", repMax: 10, rest: 150, rir: "1-2", tech: "Rodillas hacia afuera, empuje fuerte de glúteos e internos.", alts: ["Prensa pies altos y abiertos", "Sentadilla sumo en Smith"] },
+          { id: "step_up", name: "Step-up controlado en cajón", sets: 3, reps: "10-12/lado", repMax: 12, rest: 120, rir: "1-2", tech: "Subir empujando con la pierna de arriba sin rebotar abajo.", alts: ["Hip Thrust unilateral", "Sentadilla búlgara mancuernas"] },
+          { id: "curl_fem_sentado", name: "Curl femoral sentado en máquina", sets: 3, reps: "10-12", repMax: 12, rest: 90, rir: "1", tech: "Ajustar almohadilla firme sobre muslos y controlar la excéntrica.", alts: ["Curl femoral acostado", "Curl femoral en polea baja"] },
+          { id: "hiperext_gluteo", name: "Hiperextensión en banco a 45° (énfasis glúteo)", sets: 3, reps: "12-15", repMax: 15, rest: 90, rir: "1", tech: "Puntas ligeramente afuera, espalda alta redondeada, contraer glúteo arriba.", alts: ["Pull-through polea baja", "Puente de glúteo con pausa"] },
+          { id: "patada_gluteo", name: "Patada de glúteo en polea baja (con tobillera)", sets: 3, reps: "12-15/lado", repMax: 15, rest: 60, rir: "0-1", tech: "Sin arquear la zona lumbar, extensión limpia de cadera.", alts: ["Patada en máquina", "Frog Pumps con mancuerna"] }
+        ]
+      }
+    ];
+
+    const BASIC_EXERCISES = [
+      { id: "hip_thrust", label: "Hip Thrust" },
+      { id: "sentadilla", label: "Sentadilla" },
+      { id: "rdl", label: "Peso muerto rumano" },
+      { id: "jalon_pecho", label: "Jalón al pecho" }
+    ];
+
+    /* ============================================================
+       2. FECHA LÓGICA (CORTE 4:00 AM) Y ESTADO PERSISTENTE
+       ============================================================ */
+    function getLogicalDateKey(dateObj = new Date()) {
+      const d = new Date(dateObj.getTime());
+      if (d.getHours() < 4) d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function shiftDateKey(dateKey, deltaDays) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dt = new Date(y, m - 1, d, 12, 0, 0);
+      dt.setDate(dt.getDate() + deltaDays);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
+
+    function getWeekKey(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dt = new Date(y, m - 1, d, 12, 0, 0);
+      const day = dt.getDay() || 7;
+      dt.setDate(dt.getDate() - (day - 1));
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
+
+    function getWeekDays(dateKey) {
+      const mondayKey = getWeekKey(dateKey);
+      const labels = ["L", "M", "X", "J", "V", "S", "D"];
+      return labels.map((lbl, i) => ({
+        label: lbl,
+        dateKey: shiftDateKey(mondayKey, i),
+        dayIdx: i + 1
+      }));
+    }
+
+    function getSpanishFullDate(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dt = new Date(y, m - 1, d, 12, 0, 0);
+      const days = ["DOMINGO", "LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO"];
+      const months = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
+      return `${days[dt.getDay()]} ${d} ${months[m - 1]}`;
+    }
+
+    function getGreeting() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 12) return "Buenos días";
+      if (h >= 12 && h < 19) return "Buenas tardes";
+      return "Buenas noches";
+    }
+
+    function formatShortDate(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const months = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+      return `${d} ${months[m - 1]}`;
+    }
+
+    function createEmptyDay() {
+      return {
+        meals: { m1: false, m2: false, m3: false, m4: false },
+        mealOptions: { m1: "A", m2: "A", m3: "A", m4: "A" },
+        freeMeals: [],
+        supps: { whey: false, creatina: false, cafeina: false, sueno: false },
+        waterMl: 0,
+        steps: 0,
+        workout: {
+          sessionId: null,
+          completed: false,
+          bikeMin: 0,
+          setsData: {}
+        }
+      };
+    }
+
+    function defaultState() {
+      return {
+        version: "3.2",
+        days: {},
+        groceryChecked: {},
+        exerciseNotes: {},
+        exerciseAltIdx: {},
+        exerciseHistory: {},
+        prs: {},
+        weeklyLogs: [],
+        wildcards: {},
+        bestStreak: 0,
+        autoRest: true,
+        selectedSessionId: null,
+        selectedStrengthEx: "hip_thrust",
+        shareMode: "perfect",
+        sharePrEx: "hip_thrust",
+        warmupOpen: false
+      };
+    }
+
+    let state = loadState();
+    let currentTab = "resumen";
+    let wakeLockObj = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("No se pudo guardar en memoria local");
+      }
+    }
+
+    function getDay(dateKey) {
+      if (!state.days[dateKey]) state.days[dateKey] = createEmptyDay();
+      return state.days[dateKey];
+    }
+
+    /* ============================================================
+       3. CÁLCULOS DE ANILLOS, MACROS, RACHAS Y MEDALLAS
+       ============================================================ */
+    function getDayMacros(dayObj) {
+      let kcal = 0, p = 0, c = 0, g = 0, f = 0;
+      MEALS.forEach(m => {
+        if (dayObj && dayObj.meals && dayObj.meals[m.id]) {
+          kcal += m.macros.kcal;
+          p += m.macros.p;
+          c += m.macros.c;
+          g += m.macros.g;
+          f += m.macros.f;
+        }
+      });
+      return { kcal, p, c, g: Math.round(g * 10) / 10, f };
+    }
+
+    function getCalendarSessionForDate(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dow = new Date(y, m - 1, d, 12, 0, 0).getDay(); // 0=Dom, 1=Lun...
+      if (dow === 0) return null; // Domingo descanso activo
+      return SESSIONS.find(s => s.dayIdx === dow) || null;
+    }
+
+    function getMoveProgress(dateKey, dayObj) {
+      const w = dayObj && dayObj.workout ? dayObj.workout : null;
+      const calSess = getCalendarSessionForDate(dateKey);
+      const activeSess = (w && w.sessionId) ? SESSIONS.find(s => s.id === w.sessionId) : calSess;
+
+      if (!activeSess) {
+        if (w && w.completed) return { pct: 100, label: "Sesión completada ✓", sub: "Entrenamiento extra registrado" };
+        return { pct: 0, label: "Recuperación activa", sub: "Domingo · Descanso y Bitácora" };
+      }
+
+      if (activeSess.type === "cardio") {
+        const mins = (w && w.bikeMin) || 0;
+        const pct = w && w.completed ? 100 : Math.min(100, Math.round((mins / CLIENT.goals.bikeMin) * 100));
+        return {
+          pct,
+          label: `${mins} / 50 min Bici Zona 2`,
+          sub: "Martes · Solo bicicleta, sin pesas"
+        };
+      }
+
+      let totalSets = 0, doneSets = 0;
+      activeSess.exercises.forEach(ex => {
+        totalSets += ex.sets;
+        const arr = (w && w.setsData && w.setsData[ex.id]) || [];
+        arr.forEach(s => { if (s && s.done) doneSets++; });
+      });
+      const pct = w && w.completed ? 100 : (totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0);
+      return {
+        pct,
+        label: `${doneSets} / ${totalSets} series completadas`,
+        sub: activeSess.short
+      };
+    }
+
+    function getDayRings(dateKey) {
+      const d = state.days[dateKey];
+      const mealsDone = d ? Object.values(d.meals || {}).filter(Boolean).length : 0;
+      const nut = Math.round((mealsDone / 4) * 100);
+      const movObj = getMoveProgress(dateKey, d);
+      const waterMl = d ? (d.waterMl || 0) : 0;
+      const hyd = Math.min(100, Math.round((waterMl / CLIENT.goals.waterMl) * 100));
+      const avg = Math.round((nut + movObj.pct + hyd) / 3);
+      return {
+        nut,
+        mov: movObj.pct,
+        hyd,
+        avg,
+        mealsDone,
+        movLabel: movObj.label,
+        movSub: movObj.sub,
+        waterMl,
+        waterL: (waterMl / 1000).toFixed(2)
+      };
+    }
+
+    function isDayQualifyingForStreak(dateKey) {
+      const wk = getWeekKey(dateKey);
+      if (state.wildcards && state.wildcards[wk] === dateKey) return true;
+      const r = getDayRings(dateKey);
+      return (r.nut >= 50 && r.hyd >= 50) || r.mov >= 50 || r.nut >= 75;
+    }
+
+    function computeStreak() {
+      const today = getLogicalDateKey();
+      let streak = 0;
+      let cursor = isDayQualifyingForStreak(today) ? today : shiftDateKey(today, -1);
+      for (let i = 0; i < 365; i++) {
+        if (isDayQualifyingForStreak(cursor)) {
+          streak++;
+          cursor = shiftDateKey(cursor, -1);
+        } else break;
+      }
+      if (streak > (state.bestStreak || 0)) {
+        state.bestStreak = streak;
+        saveState();
+      }
+      return streak;
+    }
+
+    function getCompletedSessionsThisWeek(todayKey) {
+      const days = getWeekDays(todayKey);
+      const set = new Set();
+      days.forEach(wd => {
+        const d = state.days[wd.dateKey];
+        if (d && d.workout && d.workout.completed && d.workout.sessionId) set.add(d.workout.sessionId);
+      });
+      return set;
+    }
+
+    function getSuggestedSessionId(todayKey) {
+      const done = getCompletedSessionsThisWeek(todayKey);
+      const cal = getCalendarSessionForDate(todayKey);
+      if (cal && !done.has(cal.id)) return cal.id;
+      for (const s of SESSIONS) {
+        if (!done.has(s.id)) return s.id;
+      }
+      return "s1";
+    }
+
+    function getMedalsStatus() {
+      const dayKeys = Object.keys(state.days);
+      let perfectDay = false, bikeDone = false, waterDays = 0;
+      const weekSessions = {};
+      dayKeys.forEach(k => {
+        const r = getDayRings(k);
+        if (r.nut >= 100 && r.mov >= 100 && r.hyd >= 100) perfectDay = true;
+        const d = state.days[k];
+        if ((d.waterMl || 0) >= CLIENT.goals.waterMl) waterDays++;
+        if (d.workout && (d.workout.bikeMin >= 50 || (d.workout.sessionId === "s2" && d.workout.completed))) bikeDone = true;
+        if (d.workout && d.workout.completed) {
+          const wk = getWeekKey(k);
+          weekSessions[wk] = (weekSessions[wk] || 0) + 1;
+        }
+      });
+      const maxWeekSessions = Math.max(0, ...Object.values(weekSessions));
+      const streak = computeStreak();
+      const prCount = Object.keys(state.prs || {}).length;
+      const htPr = state.prs["hip_thrust"];
+      const logsCount = (state.weeklyLogs || []).length;
+
+      return [
+        { id: "m_perfect", icon: "💎", name: "Primer Día Perfecto", unlocked: perfectDay, progress: perfectDay ? "Completado" : "0 / 1 día", criteria: "Cerrar los 3 anillos (Nutrición, Movimiento e Hidratación) al 100% en un mismo día." },
+        { id: "m_streak", icon: "🔥", name: "Racha de 7 Días", unlocked: Math.max(streak, state.bestStreak || 0) >= 7, progress: `${Math.max(streak, state.bestStreak || 0)} / 7 días`, criteria: "Mantener tu racha activa durante 7 días consecutivos." },
+        { id: "m_water", icon: "💧", name: "Hidratación Pro", unlocked: waterDays >= 5, progress: `${waterDays} / 5 días`, criteria: "Alcanzar tu meta diaria de 2.80 L de agua durante 5 días." },
+        { id: "m_ht", icon: "🍑", name: "Reina del Hip Thrust", unlocked: !!htPr, progress: htPr ? `PR ${htPr.weight} kg × ${htPr.reps}` : "Sin registro", criteria: "Registrar tu primer Récord Personal (PR) en Hip Thrust." },
+        { id: "m_bike", icon: "🚴‍♀️", name: "Bici Zona 2", unlocked: bikeDone, progress: bikeDone ? "50 / 50 min" : "Pendiente", criteria: "Completar los 50 minutos de bicicleta Zona 2 del martes." },
+        { id: "m_constancia", icon: "⚡", name: "Constancia Semanal", unlocked: maxWeekSessions >= 4, progress: `${maxWeekSessions} / 4 sesiones`, criteria: "Completar al menos 4 sesiones de entrenamiento en una misma semana." },
+        { id: "m_pr", icon: "🏆", name: "Nuevo PR", unlocked: prCount >= 1, progress: `${prCount} PR registrados`, criteria: "Romper un récord personal (PR) en cualquier ejercicio de fuerza." },
+        { id: "m_sunday", icon: "📋", name: "Bitácora Dominical", unlocked: logsCount >= 1, progress: `${logsCount} / 1 bitácora`, criteria: "Guardar tu primera Bitácora Dominical en la pestaña Progreso." }
+      ];
+    }
+
+    /* ============================================================
+       4. SVG DE ANILLOS APPLE FITNESS (CON DEGRADADOS Y FLECHAS)
+       ============================================================ */
+    function renderHeroRingsSVG(nut, mov, hyd, avg) {
+      const r1 = 68, r2 = 51, r3 = 34;
+      const c1 = 2 * Math.PI * r1;
+      const c2 = 2 * Math.PI * r2;
+      const c3 = 2 * Math.PI * r3;
+      const o1 = c1 * (1 - Math.min(100, nut) / 100);
+      const o2 = c2 * (1 - Math.min(100, mov) / 100);
+      const o3 = c3 * (1 - Math.min(100, hyd) / 100);
+
+      return `
+        <div class="hero-svg-box">
+          <svg viewBox="0 0 164 164" width="164" height="164" style="display:block;">
+            <defs>
+              <linearGradient id="gradPink" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FA114F"/>
+                <stop offset="100%" stop-color="#FF4B7D"/>
+              </linearGradient>
+              <linearGradient id="gradGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#92E82A"/>
+                <stop offset="100%" stop-color="#D4FF4F"/>
+              </linearGradient>
+              <linearGradient id="gradCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00D4FF"/>
+                <stop offset="100%" stop-color="#5CE6FF"/>
+              </linearGradient>
+              <filter id="ringGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <g transform="rotate(-90 82 82)">
+              <!-- Pistas de fondo -->
+              <circle cx="82" cy="82" r="${r1}" stroke="#FA114F" stroke-width="14" fill="none" opacity="0.16"/>
+              <circle cx="82" cy="82" r="${r2}" stroke="#92E82A" stroke-width="14" fill="none" opacity="0.16"/>
+              <circle cx="82" cy="82" r="${r3}" stroke="#00D4FF" stroke-width="14" fill="none" opacity="0.16"/>
+              <!-- Anillos activos -->
+              <circle cx="82" cy="82" r="${r1}" stroke="url(#gradPink)" stroke-width="14" fill="none" stroke-linecap="round"
+                stroke-dasharray="${c1.toFixed(1)}" stroke-dashoffset="${o1.toFixed(1)}" filter="url(#ringGlow)" class="ring-fg"/>
+              <circle cx="82" cy="82" r="${r2}" stroke="url(#gradGreen)" stroke-width="14" fill="none" stroke-linecap="round"
+                stroke-dasharray="${c2.toFixed(1)}" stroke-dashoffset="${o2.toFixed(1)}" filter="url(#ringGlow)" class="ring-fg"/>
+              <circle cx="82" cy="82" r="${r3}" stroke="url(#gradCyan)" stroke-width="14" fill="none" stroke-linecap="round"
+                stroke-dasharray="${c3.toFixed(1)}" stroke-dashoffset="${o3.toFixed(1)}" filter="url(#ringGlow)" class="ring-fg"/>
+            </g>
+            <!-- Marcadores de flecha estilo Apple Watch al inicio (12 en punto) -->
+            <path d="M80 11 L85 14 L80 17" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+            <path d="M80 28 L85 31 L80 34" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+            <path d="M80 45 L85 48 L80 51" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+          </svg>
+          <div class="hero-center-label">
+            <span class="t-lg num" style="font-weight:800;color:#fff;">${avg}%</span>
+            <span class="t-xs" style="font-size:10px;">HOY</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMiniRingsSVG(nut, mov, hyd, size = 34) {
+      const r1 = 54, r2 = 39, r3 = 24;
+      const c1 = 2 * Math.PI * r1, c2 = 2 * Math.PI * r2, c3 = 2 * Math.PI * r3;
+      const o1 = c1 * (1 - Math.min(100, nut) / 100);
+      const o2 = c2 * (1 - Math.min(100, mov) / 100);
+      const o3 = c3 * (1 - Math.min(100, hyd) / 100);
+      return `
+        <svg viewBox="0 0 136 136" width="${size}" height="${size}" style="transform:rotate(-90deg);display:block;">
+          <circle cx="68" cy="68" r="${r1}" stroke="#FA114F" stroke-width="13" fill="none" opacity="0.18"/>
+          <circle cx="68" cy="68" r="${r1}" stroke="#FA114F" stroke-width="13" fill="none" stroke-linecap="round" stroke-dasharray="${c1.toFixed(1)}" stroke-dashoffset="${o1.toFixed(1)}"/>
+          <circle cx="68" cy="68" r="${r2}" stroke="#92E82A" stroke-width="13" fill="none" opacity="0.18"/>
+          <circle cx="68" cy="68" r="${r2}" stroke="#92E82A" stroke-width="13" fill="none" stroke-linecap="round" stroke-dasharray="${c2.toFixed(1)}" stroke-dashoffset="${o2.toFixed(1)}"/>
+          <circle cx="68" cy="68" r="${r3}" stroke="#00D4FF" stroke-width="13" fill="none" opacity="0.18"/>
+          <circle cx="68" cy="68" r="${r3}" stroke="#00D4FF" stroke-width="13" fill="none" stroke-linecap="round" stroke-dasharray="${c3.toFixed(1)}" stroke-dashoffset="${o3.toFixed(1)}"/>
+        </svg>
+      `;
+    }
+
+    /* ============================================================
+       5. PESTAÑA 1 — RESUMEN (EXPLÍCITA Y PREMIUM)
+       ============================================================ */
+    function renderResumen() {
+      const todayKey = getLogicalDateKey();
+      const yesterdayKey = shiftDateKey(todayKey, -1);
+      const weekKey = getWeekKey(todayKey);
+      const day = getDay(todayKey);
+      const rings = getDayRings(todayKey);
+      const macros = getDayMacros(day);
+      const streak = computeStreak();
+      const wildcardUsed = !!state.wildcards[weekKey];
+
+      // Tira de 7 días con mini-anillos reales
+      const weekStripHtml = getWeekDays(todayKey).map(wd => {
+        const r = getDayRings(wd.dateKey);
+        const isToday = wd.dateKey === todayKey;
+        const isYesterday = wd.dateKey === yesterdayKey;
+        return `
+          <button class="week-day-btn ${isToday ? 'today' : ''} ${isYesterday ? 'yesterday' : ''}"
+            onclick="${isYesterday ? `openRescueSheet('${yesterdayKey}')` : `openDaySummarySheet('${wd.dateKey}')`}">
+            <span class="t-xs" style="color:${isToday ? 'var(--cyan)' : '#d6d6de'};font-weight:700;">${wd.label}</span>
+            ${renderMiniRingsSVG(r.nut, r.mov, r.hyd, 32)}
+          </button>
+        `;
+      }).join("");
+
+      // Balance de Macros
+      const kcalRem = Math.max(0, CLIENT.goals.kcal - macros.kcal);
+      const macroRows = [
+        { name: "Proteína", val: macros.p, max: CLIENT.goals.protein, color: "var(--pink)" },
+        { name: "Carbohidratos", val: macros.c, max: CLIENT.goals.carbs, color: "var(--orange)" },
+        { name: "Grasas", val: macros.g, max: CLIENT.goals.fat, color: "var(--purple)" },
+        { name: "Fibra", val: macros.f, max: CLIENT.goals.fiber, color: "var(--mint)" }
+      ].map(m => {
+        const pct = Math.min(100, Math.round((m.val / m.max) * 100));
+        const rem = Math.max(0, Math.round((m.max - m.val) * 10) / 10);
+        return `
+          <div style="margin-bottom:10px;">
+            <div class="row-between" style="margin-bottom:4px;">
+              <span class="t-sm" style="color:#ffffff;font-weight:600;">${m.name}</span>
+              <span class="t-xs num"><strong style="color:#fff;">${m.val}</strong> / ${m.max} g · <span style="color:${rem === 0 ? 'var(--green)' : 'var(--muted)'};">${rem === 0 ? 'Meta ✓' : `Faltan ${rem} g`}</span></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%;background:${m.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Misión de Entrenamiento de Hoy
+      const calSess = getCalendarSessionForDate(todayKey);
+      const activeSess = (day.workout && day.workout.sessionId)
+        ? SESSIONS.find(s => s.id === day.workout.sessionId)
+        : calSess;
+      const missionTitle = activeSess ? activeSess.title : "Domingo — Descanso activo y Bitácora Dominical";
+      const missionFocus = activeSess ? activeSess.focus : "Recuperación muscular, caminata suave y envío de revisión dominical";
+      const missionStatus = rings.mov >= 100
+        ? { text: "Completada ✓", cls: "pill-green" }
+        : rings.mov > 0
+          ? { text: `En curso ${rings.mov}%`, cls: "pill-cyan" }
+          : { text: "Pendiente", cls: "pill-orange" };
+
+      // 4 Comidas explícitas con selector A/B directo
+      const mealsHtml = MEALS.map(m => {
+        const opt = day.mealOptions[m.id] || "A";
+        const done = !!day.meals[m.id];
+        const dish = m[opt].title;
+        return `
+          <div class="meal-summary-card ${done ? 'done' : ''}">
+            <div class="row" style="align-items:flex-start;">
+              <button class="meal-check-btn" onclick="toggleMeal('${todayKey}','${m.id}')" aria-label="Marcar ${m.label}">
+                ${done ? '✓' : ''}
+              </button>
+              <div style="flex:1;min-width:0;">
+                <div class="row-between" style="gap:6px;">
+                  <div class="t-md" style="font-weight:700;color:#fff;">${m.label}</div>
+                  <div class="ab-mini">
+                    <button class="${opt === 'A' ? 'active' : ''}" onclick="setMealOption('${todayKey}','${m.id}','A')">A</button>
+                    <button class="${opt === 'B' ? 'active' : ''}" onclick="setMealOption('${todayKey}','${m.id}','B')">B</button>
+                  </div>
+                </div>
+                <div class="t-xs" style="color:var(--cyan);margin-top:2px;">${m.timing}</div>
+                <div class="t-sm" style="color:#f0f0f5;font-weight:600;margin-top:4px;">${dish}</div>
+                <div class="row-between" style="margin-top:6px;">
+                  <span class="t-xs num">${m.macros.kcal} kcal · ${m.macros.p}g P · ${m.macros.c}g C · ${m.macros.g}g G</span>
+                  <button class="t-xs" style="color:var(--pink);font-weight:700;" onclick="goToMealInDieta('${m.id}')">Ver receta →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const freeMealsHtml = (day.freeMeals || []).length > 0 ? `
+        <div class="card-sub" style="margin-top:6px;">
+          <div class="t-xs t-caps" style="color:var(--orange);margin-bottom:4px;">Comidas libres hoy</div>
+          ${day.freeMeals.map((fm, idx) => `
+            <div class="row-between" style="padding:3px 0;">
+              <div class="t-sm" style="color:#fff;">• ${escapeHtml(fm.food)} ${fm.note ? `<span class="t-xs">(${escapeHtml(fm.note)})</span>` : ''}</div>
+              <button class="t-xs" style="color:var(--pink);" onclick="removeFreeMeal('${todayKey}',${idx})">Quitar</button>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      // Bento Hidratación (8 segmentos de 350 ml)
+      const filledSegs = Math.min(8, Math.floor((day.waterMl || 0) / 350));
+      const waterSegsHtml = Array.from({ length: 8 }, (_, i) => `<div class="water-seg ${i < filledSegs ? 'filled' : ''}"></div>`).join("");
+      const stepsPct = Math.min(100, Math.round(((day.steps || 0) / CLIENT.goals.steps) * 100));
+
+      // Suplementación y recuperación
+      const suppsHtml = SUPPLEMENTS.map(s => {
+        const done = !!day.supps[s.id];
+        return `
+          <div class="check-row ${done ? 'done' : ''}" onclick="toggleSupp('${todayKey}','${s.id}')">
+            <div class="check-circle">${done ? '✓' : ''}</div>
+            <div style="flex:1;">
+              <div class="t-md" style="font-weight:600;color:#fff;">${s.name}</div>
+              <div class="t-xs">${s.detail}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("view-resumen").innerHTML = `
+        <!-- 1. Header Premium Apple Fitness -->
+        <header class="top-header">
+          <div>
+            <div class="date-kicker">${getSpanishFullDate(todayKey)} · ${getGreeting()}</div>
+            <div class="t-xl">${CLIENT.name}</div>
+            <div class="t-sm" style="margin-top:2px;">${CLIENT.coach}</div>
+          </div>
+          <button class="streak-pill" onclick="openStreakSheet()">
+            <span>🔥 ${streak}d</span>
+            <span class="shield-dot" title="Comodín semanal">${wildcardUsed ? '🛡️✓' : '🛡️1'}</span>
+          </button>
+        </header>
+
+        <!-- 2. Tarjeta Hero de 3 Anillos Apple Fitness -->
+        <div class="card card-hero">
+          <div class="hero-rings-grid">
+            ${renderHeroRingsSVG(rings.nut, rings.mov, rings.hyd, rings.avg)}
+            <div class="hero-metrics">
+              <div class="hero-metric-block m-pink">
+                <div class="t-xs t-caps" style="color:var(--pink);">Nutrición</div>
+                <div class="t-md num" style="font-weight:700;color:#fff;">${rings.mealsDone}/4 · ${macros.kcal}/1,700 kcal</div>
+                <div class="t-xs">Marca tus 4 comidas del plan</div>
+              </div>
+              <div class="hero-metric-block m-green">
+                <div class="t-xs t-caps" style="color:var(--green);">Movimiento</div>
+                <div class="t-md num" style="font-weight:700;color:#fff;">${rings.movLabel}</div>
+                <div class="t-xs">${rings.movSub}</div>
+              </div>
+              <div class="hero-metric-block m-cyan">
+                <div class="t-xs t-caps" style="color:var(--cyan);">Hidratación</div>
+                <div class="t-md num" style="font-weight:700;color:#fff;">${rings.waterL} / 2.80 L (${rings.hyd}%)</div>
+                <div class="t-xs">2.2 L base + 600 ml en sesión</div>
+              </div>
+            </div>
+          </div>
+          <div class="week-strip">${weekStripHtml}</div>
+        </div>
+
+        <!-- 3. Balance de Macros de Hoy -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:12px;">
+            <div>
+              <div class="t-lg">Balance de Macros de Hoy</div>
+              <div class="t-xs num" style="margin-top:2px;"><strong style="color:#fff;">${macros.kcal}</strong> / ${CLIENT.goals.kcal} kcal consumidas</div>
+            </div>
+            <span class="pill ${kcalRem === 0 ? 'pill-green' : 'pill-pink'}">
+              ${kcalRem === 0 ? 'Meta cumplida ✓' : `Faltan ${kcalRem} kcal`}
+            </span>
+          </div>
+          ${macroRows}
+        </div>
+
+        <!-- 4. Misión de Entrenamiento de Hoy -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <div class="t-xs t-caps" style="color:var(--green);">Misión de entrenamiento de hoy</div>
+            <span class="pill ${missionStatus.cls}">${missionStatus.text}</span>
+          </div>
+          <div class="t-lg" style="margin-bottom:4px;">${missionTitle}</div>
+          <div class="t-sm" style="margin-bottom:10px;">${missionFocus}</div>
+          <div class="bar-track" style="margin-bottom:12px;">
+            <div class="bar-fill" style="width:${rings.mov}%;background:var(--green);"></div>
+          </div>
+          <div class="row" style="gap:8px;">
+            <button class="btn btn-sm btn-green" style="flex:1;" onclick="switchTab('gym')">Ir a entrenar →</button>
+            <button class="btn btn-sm btn-ghost" onclick="openSessionPicker('${todayKey}')">Cambiar ⇄</button>
+          </div>
+        </div>
+
+        <!-- 5. Checklist Explícito de las 4 Comidas del Día -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:12px;">
+            <div>
+              <div class="t-lg">Comidas de hoy</div>
+              <div class="t-xs">${rings.mealsDone} de 4 completadas · Cambia A/B directo</div>
+            </div>
+            <button class="btn-xs btn-ghost" onclick="openFreeMealSheet('${todayKey}')">+ Comida Libre</button>
+          </div>
+          ${mealsHtml}
+          ${freeMealsHtml}
+        </div>
+
+        <!-- 6. Bento Grid Interactivo: Hidratación + Pasos Diarios -->
+        <div class="bento-grid">
+          <div class="bento-card">
+            <div>
+              <div class="t-xs t-caps" style="color:var(--cyan);">💧 Hidratación</div>
+              <div class="t-xl num" style="color:var(--cyan);margin-top:4px;">${rings.waterL} <span class="t-xs">L</span></div>
+              <div class="t-xs">Meta: 2.80 L (${rings.hyd}%)</div>
+              <div class="water-segments">${waterSegsHtml}</div>
+            </div>
+            <div class="bento-actions">
+              <button class="bento-btn" onclick="addWater('${todayKey}', -250)">-250</button>
+              <button class="bento-btn" style="color:var(--cyan);" onclick="addWater('${todayKey}', 250)">+250</button>
+              <button class="bento-btn" style="color:var(--cyan);" onclick="addWater('${todayKey}', 500)">+500</button>
+              <button class="bento-btn" style="color:var(--cyan);" onclick="addWater('${todayKey}', 750)">+750</button>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div>
+              <div class="t-xs t-caps" style="color:var(--orange);">👟 Pasos Diarios</div>
+              <div class="t-xl num" style="color:var(--orange);margin-top:4px;">${(day.steps || 0).toLocaleString("es-MX")}</div>
+              <div class="t-xs">Meta: 8,000 (${stepsPct}%)</div>
+              <div class="bar-track" style="margin:8px 0 6px;">
+                <div class="bar-fill" style="width:${stepsPct}%;background:var(--orange);"></div>
+              </div>
+              <div class="t-xs" style="font-size:10px;color:var(--dim);">Independiente del anillo verde</div>
+            </div>
+            <div class="bento-actions">
+              <button class="bento-btn" onclick="addSteps('${todayKey}', -500)">-500</button>
+              <button class="bento-btn" style="color:var(--orange);" onclick="addSteps('${todayKey}', 500)">+500</button>
+              <button class="bento-btn" style="color:var(--orange);" onclick="addSteps('${todayKey}', 1000)">+1k</button>
+              <button class="bento-btn" onclick="openStepsEditSheet('${todayKey}')">Editar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Suplementación y Recuperación -->
+        <div class="card">
+          <div class="t-lg" style="margin-bottom:10px;">Suplementación y recuperación</div>
+          ${suppsHtml}
+        </div>
+
+        <!-- 8. Tarjeta Compacta de Bloque Actual (30 Días) -->
+        <div class="card" style="background:linear-gradient(155deg, rgba(191,90,242,0.12), #121215 65%);">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="t-xs t-caps" style="color:var(--purple);">Bloque actual · 30 días</span>
+            <span class="pill">26.8% → 20% grasa</span>
+          </div>
+          <div class="t-md" style="font-weight:700;color:#fff;margin-bottom:4px;">Recomposición y volumen en pierna/glúteo</div>
+          <div class="t-sm" style="margin-bottom:12px;">
+            Meta de este bloque: bajar <strong>1.5 a 2.0 kg</strong> de grasa y reducir <strong>2 a 3 cm</strong> en abdomen/cintura manteniendo o subiendo marcas en tren inferior.
+          </div>
+          <button class="btn btn-sm btn-ghost btn-full" onclick="switchTab('progreso')">Ver Progreso y Revisión Dominical →</button>
+        </div>
+
+        <footer class="footer-sign">${CLIENT.signature}</footer>
+      `;
+    }
+
+    function goToMealInDieta(mealId) {
+      switchTab("dieta");
+      setTimeout(() => {
+        const el = document.getElementById(`dieta-card-${mealId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
+    }
+
+    function openStepsEditSheet(dateKey) {
+      const d = getDay(dateKey);
+      openSheet("Editar pasos diarios", `
+        <div class="t-xs" style="margin-bottom:8px;">Actividad diaria (independiente del anillo verde de Movimiento). Meta: 8,000 pasos.</div>
+        <input type="number" id="sheetStepsInput" value="${d.steps || 0}" min="0" max="50000" />
+        <button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="saveSheetSteps('${dateKey}')">Guardar pasos</button>
+      `);
+    }
+
+    function saveSheetSteps(dateKey) {
+      const val = parseInt(document.getElementById("sheetStepsInput").value, 10);
+      if (isNaN(val) || val < 0) return showToast("Ingresa un número válido");
+      getDay(dateKey).steps = val;
+      saveState();
+      closeSheet();
+      renderAll();
+      showToast("Pasos actualizados");
+    }
+
+    function toggleMeal(dateKey, mealId) {
+      const d = getDay(dateKey);
+      d.meals[mealId] = !d.meals[mealId];
+      saveState();
+      renderAll();
+    }
+
+    function toggleSupp(dateKey, suppId) {
+      const d = getDay(dateKey);
+      d.supps[suppId] = !d.supps[suppId];
+      saveState();
+      renderAll();
+    }
+
+    function addWater(dateKey, delta) {
+      const d = getDay(dateKey);
+      d.waterMl = Math.max(0, (d.waterMl || 0) + delta);
+      saveState();
+      renderAll();
+    }
+
+    function addSteps(dateKey, delta) {
+      const d = getDay(dateKey);
+      d.steps = Math.max(0, (d.steps || 0) + delta);
+      saveState();
+      renderAll();
+    }
+
+    function openStreakSheet() {
+      const todayKey = getLogicalDateKey();
+      const weekKey = getWeekKey(todayKey);
+      const streak = computeStreak();
+      const usedDate = state.wildcards[weekKey] || null;
+      const yesterdayKey = shiftDateKey(todayKey, -1);
+
+      openSheet("Racha y Comodín semanal", `
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="card-sub" style="text-align:center;">
+            <div class="t-xs">RACHA ACTUAL</div>
+            <div class="t-xl num" style="color:var(--orange);margin-top:4px;">🔥 ${streak}</div>
+            <div class="t-xs">días seguidos</div>
+          </div>
+          <div class="card-sub" style="text-align:center;">
+            <div class="t-xs">MEJOR RACHA</div>
+            <div class="t-xl num" style="color:var(--gold);margin-top:4px;">🏅 ${state.bestStreak || streak}</div>
+            <div class="t-xs">récord personal</div>
+          </div>
+        </div>
+        <div class="card-sub" style="margin-bottom:12px;">
+          <div class="t-md" style="font-weight:700;margin-bottom:4px;">🛡️ Comodín semanal (1 por semana)</div>
+          <div class="t-sm" style="margin-bottom:10px;">
+            Protege un día incompleto (por ejemplo ayer) para no romper tu racha semanal.
+          </div>
+          ${usedDate ? `
+            <div class="pill pill-green">Comodín activado esta semana (${formatShortDate(usedDate)})</div>
+          ` : `
+            <div class="row">
+              <button class="btn btn-sm btn-primary" style="flex:1;" onclick="activateWildcard('${yesterdayKey}')">Proteger ayer</button>
+              <button class="btn btn-sm btn-ghost" style="flex:1;" onclick="activateWildcard('${todayKey}')">Proteger hoy</button>
+            </div>
+          `}
+        </div>
+        <div class="t-xs">Reinicio diario automático a las 4:00 AM.</div>
+      `);
+    }
+
+    function activateWildcard(targetDateKey) {
+      state.wildcards[getWeekKey(targetDateKey)] = targetDateKey;
+      saveState();
+      closeSheet();
+      renderAll();
+      showToast("Comodín semanal activado");
+    }
+
+    function openFreeMealSheet(dateKey) {
+      openSheet("Registrar Comida Libre", `
+        <div class="col" style="gap:10px;margin-bottom:14px;">
+          <div>
+            <div class="t-xs" style="margin-bottom:4px;">¿Qué comiste fuera del plan?</div>
+            <input type="text" id="fmFood" placeholder="Ej. 3 tacos de arrachera con nopales" />
+          </div>
+          <div>
+            <div class="t-xs" style="margin-bottom:4px;">Nota breve (opcional)</div>
+            <input type="text" id="fmNote" placeholder="Ej. Comida social, sin refresco" />
+          </div>
+          <button class="btn btn-primary btn-full" onclick="saveFreeMeal('${dateKey}')">Guardar registro</button>
+        </div>
+        <div class="card-sub">
+          <div class="t-sm" style="color:#fff;font-weight:700;margin-bottom:6px;">Guía 80/20 para comer fuera</div>
+          <div class="t-sm" style="margin-bottom:4px;">1. <strong>Proteína limpia:</strong> cortes magros asados o a la plancha (pechuga, arrachera magra, pescado, ceviche o huevos).</div>
+          <div class="t-sm" style="margin-bottom:4px;">2. <strong>Aderezos aparte:</strong> pide queso gratinado, crema y guacamole aparte; evita totopos o pan de cortesía.</div>
+          <div class="t-sm">3. <strong>Bebidas sin calorías:</strong> agua natural, mineral con limón o refresco sin azúcar.</div>
+        </div>
+      `);
+    }
+
+    function saveFreeMeal(dateKey) {
+      const food = (document.getElementById("fmFood").value || "").trim();
+      const note = (document.getElementById("fmNote").value || "").trim();
+      if (!food) return showToast("Escribe qué comiste");
+      getDay(dateKey).freeMeals.push({ food, note });
+      saveState();
+      closeSheet();
+      renderAll();
+      showToast("Comida libre registrada");
+    }
+
+    function removeFreeMeal(dateKey, idx) {
+      getDay(dateKey).freeMeals.splice(idx, 1);
+      saveState();
+      renderAll();
+    }
+
+    /* ============================================================
+       6. PESTAÑA 2 — DIETA
+       ============================================================ */
+    function renderDieta() {
+      const todayKey = getLogicalDateKey();
+      const day = getDay(todayKey);
+      const macros = getDayMacros(day);
+      const waterL = Number(((day.waterMl || 0) / 1000).toFixed(2));
+
+      const macroBars = [
+        { label: "Proteína", val: macros.p, max: CLIENT.goals.protein, unit: "g", color: "var(--pink)" },
+        { label: "Carbohidratos", val: macros.c, max: CLIENT.goals.carbs, unit: "g", color: "var(--orange)" },
+        { label: "Grasas", val: macros.g, max: CLIENT.goals.fat, unit: "g", color: "var(--purple)" },
+        { label: "Fibra", val: macros.f, max: CLIENT.goals.fiber, unit: "g", color: "var(--mint)" },
+        { label: "Hidratación", val: waterL, max: 2.8, unit: "L", color: "var(--cyan)" }
+      ].map(b => {
+        const pct = Math.min(100, Math.round((b.val / b.max) * 100));
+        return `
+          <div style="margin-bottom:9px;">
+            <div class="row-between" style="margin-bottom:4px;">
+              <span class="t-sm" style="color:#ececf2;">${b.label}</span>
+              <span class="t-xs num" style="color:#fff;font-weight:600;">${b.val} / ${b.max} ${b.unit}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${b.color};"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const mealCards = MEALS.map(m => {
+        const opt = day.mealOptions[m.id] || "A";
+        const done = !!day.meals[m.id];
+        const current = m[opt];
+        const itemsHtml = current.items.map(it => it.equiv
+          ? `<div class="ing-item touchable" onclick="openEquivSheet('${it.equiv}')"><span>${it.text}</span><span class="equiv-badge">⇄ Equiv</span></div>`
+          : `<div class="ing-item"><span>${it.text}</span></div>`
+        ).join("");
+
+        return `
+          <div class="card" id="dieta-card-${m.id}">
+            <div class="row-between">
+              <div>
+                <div class="t-lg">${m.label}</div>
+                <div class="t-xs">${m.timing} · ~${m.macros.kcal} kcal (${m.macros.p}g P · ${m.macros.c}g C · ${m.macros.g}g G)</div>
+              </div>
+              <button class="set-check ${done ? 'done' : ''}" style="${done ? 'background:var(--pink);border-color:var(--pink);color:#fff;' : ''}" onclick="toggleMeal('${todayKey}','${m.id}')">${done ? '✓' : ''}</button>
+            </div>
+            <div class="segmented">
+              <button class="seg-btn ${opt === 'A' ? 'active' : ''}" onclick="setMealOption('${todayKey}','${m.id}','A')">Opción A</button>
+              <button class="seg-btn ${opt === 'B' ? 'active' : ''}" onclick="setMealOption('${todayKey}','${m.id}','B')">Opción B</button>
+            </div>
+            <div class="t-md" style="font-weight:700;margin-bottom:8px;color:#fff;">${current.title}</div>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join("");
+
+      const groceryHtml = GROCERY_LIST.map((grp, gi) => `
+        <div style="margin-bottom:12px;">
+          <div class="t-sm" style="color:var(--cyan);font-weight:700;margin-bottom:6px;">${grp.cat}</div>
+          ${grp.items.map((item, ii) => {
+            const key = `${gi}_${ii}`;
+            const checked = !!state.groceryChecked[key];
+            return `
+              <div class="check-row ${checked ? 'done' : ''}" style="padding:9px 11px;margin-bottom:6px;" onclick="toggleGrocery('${key}')">
+                <div class="check-circle" style="width:20px;height:20px;font-size:11px;">${checked ? '✓' : ''}</div>
+                <span class="t-sm" style="color:${checked ? 'var(--muted)' : '#fff'};text-decoration:${checked ? 'line-through' : 'none'};">${item}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+
+      document.getElementById("view-dieta").innerHTML = `
+        <header class="top-header" style="margin-bottom:12px;">
+          <div>
+            <div class="t-xl">Dieta</div>
+            <div class="t-sm">1,700 kcal · 4 comidas A/B con colación Whey</div>
+          </div>
+        </header>
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <div class="t-xs t-caps">Consumido hoy</div>
+              <div class="t-xl num">${macros.kcal} <span class="t-sm">/ ${CLIENT.goals.kcal} kcal</span></div>
+            </div>
+            <span class="pill pill-cyan">${Math.min(100, Math.round((macros.kcal / CLIENT.goals.kcal) * 100))}%</span>
+          </div>
+          ${macroBars}
+        </div>
+        ${mealCards}
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <div class="t-lg">Lista de súper semanal</div>
+              <div class="t-xs">Total estimado: $1,040 – $1,370 MXN</div>
+            </div>
+            <button class="btn-xs btn-ghost" onclick="resetGrocery()">Reiniciar</button>
+          </div>
+          ${groceryHtml}
+        </div>
+        <footer class="footer-sign">${CLIENT.signature}</footer>
+      `;
+    }
+
+    function setMealOption(dateKey, mealId, opt) {
+      getDay(dateKey).mealOptions[mealId] = opt;
+      saveState();
+      renderAll();
+    }
+
+    function openEquivSheet(groupKey) {
+      const eq = EQUIVALENCES[groupKey];
+      if (!eq) return;
+      openSheet("Equivalencias 1:1", `
+        <div class="t-md" style="color:var(--cyan);font-weight:700;margin-bottom:8px;">${eq.title}</div>
+        <div class="t-xs" style="margin-bottom:10px;">Sustituciones directas equivalentes en macros:</div>
+        ${eq.items.map(it => `<div class="ing-item"><span>• ${it}</span></div>`).join("")}
+      `);
+    }
+
+    function toggleGrocery(key) {
+      state.groceryChecked[key] = !state.groceryChecked[key];
+      saveState();
+      renderDieta();
+    }
+
+    function resetGrocery() {
+      state.groceryChecked = {};
+      saveState();
+      renderDieta();
+      showToast("Lista de súper reiniciada");
+    }
+
+    /* ============================================================
+       7. PESTAÑA 3 — GYM FLEXIBLE v3.2
+       ============================================================ */
+    let bikeInterval = null;
+    let bikeSeconds = 0;
+
+    function getActiveSessionId(todayKey) {
+      const day = getDay(todayKey);
+      if (state.selectedSessionId) return state.selectedSessionId;
+      if (day.workout && day.workout.sessionId) return day.workout.sessionId;
+      return getSuggestedSessionId(todayKey);
+    }
+
+    function calcEpley1RM(weight, reps) {
+      const w = Number(weight) || 0, r = Number(reps) || 0;
+      if (w <= 0 || r <= 0) return 0;
+      return r === 1 ? w : Math.round(w * (1 + r / 30) * 10) / 10;
+    }
+
+    function getDoubleProgressionHint(ex) {
+      const hist = state.exerciseHistory[ex.id] || [];
+      if (hist.length === 0) return `Meta: ${ex.sets}×${ex.reps} (RIR ${ex.rir}). Registra tus cargas hoy.`;
+      const last = hist[hist.length - 1];
+      const allTop = last.sets.length >= ex.sets && last.sets.every(s => (Number(s.reps) || 0) >= ex.repMax);
+      const maxW = Math.max(0, ...last.sets.map(s => Number(s.weight) || 0));
+      if (allTop && maxW > 0) return `Doble progresión: ¡Completaste el tope (${ex.repMax} reps)! Sube +2.5 kg (prueba ${(maxW + 2.5).toFixed(1)} kg).`;
+      if (maxW > 0) return `Doble progresión: Mantén ${maxW} kg e intenta sumar 1–2 reps limpias.`;
+      return `Meta: ${ex.sets}×${ex.reps} (RIR ${ex.rir}).`;
+    }
+
+    function renderGym() {
+      const todayKey = getLogicalDateKey();
+      const day = getDay(todayKey);
+      const doneSet = getCompletedSessionsThisWeek(todayKey);
+      const gymDoneCount = ["s1", "s3", "s4", "s5", "s6"].filter(id => doneSet.has(id)).length;
+      const bikeDoneFlag = doneSet.has("s2");
+      const suggestedId = getSuggestedSessionId(todayKey);
+      const activeId = getActiveSessionId(todayKey);
+      const session = SESSIONS.find(s => s.id === activeId) || SESSIONS[0];
+      if (!day.workout.sessionId) day.workout.sessionId = session.id;
+
+      let bodyHtml = "";
+      if (session.type === "cardio") {
+        const mins = day.workout.bikeMin || 0;
+        const pct = Math.min(100, Math.round((mins / CLIENT.goals.bikeMin) * 100));
+        const mm = String(Math.floor(bikeSeconds / 60)).padStart(2, "0");
+        const ss = String(bikeSeconds % 60).padStart(2, "0");
+        bodyHtml = `
+          <div class="card">
+            <div class="t-lg" style="margin-bottom:4px;">${session.title}</div>
+            <div class="t-sm" style="margin-bottom:14px;">${session.desc}</div>
+            <div class="card-sub" style="text-align:center;margin-bottom:12px;">
+              <div class="t-xs t-caps">Cronómetro Zona 2</div>
+              <div id="bikeTimerDisplay" class="t-xl num" style="color:var(--green);margin:6px 0;">${mm}:${ss}</div>
+              <div class="row" style="justify-content:center;">
+                <button class="btn-sm btn-green" onclick="toggleBikeTimer()">${bikeInterval ? 'Pausar' : 'Iniciar'}</button>
+                <button class="btn-sm btn-ghost" onclick="applyBikeTimer('${todayKey}')">Sumar al registro</button>
+              </div>
+            </div>
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="t-sm">Progreso de hoy</span>
+              <span class="t-md num" style="color:var(--green);font-weight:700;">${mins} / 50 min (${pct}%)</span>
+            </div>
+            <div class="bar-track" style="margin-bottom:12px;"><div class="bar-fill" style="width:${pct}%;background:var(--green);"></div></div>
+            <div class="row" style="gap:6px;margin-bottom:10px;">
+              <button class="btn-sm btn-ghost" style="flex:1;" onclick="addBikeMin('${todayKey}', 5)">+5 min</button>
+              <button class="btn-sm btn-ghost" style="flex:1;" onclick="addBikeMin('${todayKey}', 10)">+10 min</button>
+              <button class="btn-sm btn-ghost" style="flex:1;" onclick="addBikeMin('${todayKey}', 25)">+25 min</button>
+              <button class="btn-sm btn-green" style="flex:1;" onclick="setBikeMin('${todayKey}', 50)">50 ✓</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const exercisesHtml = session.exercises.map(ex => {
+          const altIdx = state.exerciseAltIdx[ex.id] || 0;
+          const displayName = altIdx === 0 ? ex.name : (ex.alts[altIdx - 1] || ex.name);
+          const hasNote = !!(state.exerciseNotes[ex.id] && state.exerciseNotes[ex.id].trim());
+          const setsArr = day.workout.setsData[ex.id] || [];
+          const prevPr = (state.prs[ex.id] && state.prs[ex.id].epley) || 0;
+          let todayBest = 0;
+
+          let rowsHtml = "";
+          for (let i = 0; i < ex.sets; i++) {
+            const s = setsArr[i] || { weight: "", reps: "", rir: "", done: false };
+            const ep = calcEpley1RM(s.weight, s.reps);
+            if (s.done && ep > todayBest) todayBest = ep;
+            rowsHtml += `
+              <div class="set-grid">
+                <div class="t-xs" style="text-align:center;font-weight:700;">S${i + 1}</div>
+                <input type="number" step="0.5" placeholder="kg" value="${s.weight}" onchange="updateSet('${todayKey}','${ex.id}',${i},'weight',this.value)" />
+                <input type="number" placeholder="${ex.reps}" value="${s.reps}" onchange="updateSet('${todayKey}','${ex.id}',${i},'reps',this.value)" />
+                <input type="text" placeholder="RIR ${ex.rir}" value="${s.rir}" onchange="updateSet('${todayKey}','${ex.id}',${i},'rir',this.value)" />
+                <button class="set-check ${s.done ? 'done' : ''}" onclick="toggleSetDone('${todayKey}','${ex.id}',${i},${ex.rest})">${s.done ? '✓' : ''}</button>
+              </div>
+            `;
+          }
+          const isPR = todayBest > 0 && todayBest >= prevPr && prevPr > 0;
+          return `
+            <div class="ex-card">
+              <div class="row-between" style="align-items:flex-start;">
+                <div style="flex:1;">
+                  <div class="t-md" style="font-weight:700;color:#fff;">${displayName}</div>
+                  <div class="t-xs" style="margin-top:2px;">${ex.sets}×${ex.reps} · Descanso ${Math.round(ex.rest / 60 * 10) / 10} min · RIR ${ex.rir}</div>
+                </div>
+                ${isPR ? `<span class="pr-badge">🏆 PR</span>` : ''}
+              </div>
+              <div class="ex-tools">
+                <button class="ex-tool-btn" onclick="openTechSheet('${ex.id}','${session.id}')">▶ Técnica</button>
+                <button class="ex-tool-btn" onclick="openAltSheet('${ex.id}','${session.id}')">⇄ Alt</button>
+                <button class="ex-tool-btn" onclick="openNoteSheet('${ex.id}','${displayName.replace(/'/g, "\\'")}')">✎ Ajuste ${hasNote ? '<span class="note-dot"></span>' : ''}</button>
+                <button class="ex-tool-btn" onclick="openPlatesSheet('${todayKey}','${ex.id}','${displayName.replace(/'/g, "\\'")}')">🏋️ Discos</button>
+              </div>
+              <div class="prog-banner">${getDoubleProgressionHint(ex)}</div>
+              <div class="set-grid" style="margin-bottom:4px;">
+                <div class="t-xs" style="text-align:center;">Serie</div>
+                <div class="t-xs" style="text-align:center;">Peso</div>
+                <div class="t-xs" style="text-align:center;">Reps</div>
+                <div class="t-xs" style="text-align:center;">RIR</div>
+                <div class="t-xs" style="text-align:center;">OK</div>
+              </div>
+              ${rowsHtml}
+            </div>
+          `;
+        }).join("");
+
+        bodyHtml = `
+          <div class="card" style="padding:12px 14px;">
+            <div class="row-between" style="cursor:pointer;" onclick="toggleWarmup()">
+              <div class="t-md" style="font-weight:600;">🔥 Calentamiento obligatorio (6–8 min)</div>
+              <span class="t-xs">${state.warmupOpen ? 'Ocultar ▲' : 'Ver ▼'}</span>
+            </div>
+            ${state.warmupOpen ? `
+              <div class="t-sm" style="margin-top:10px;line-height:1.5;">
+                1. <strong>Cardio suave (3 min):</strong> Caminadora o elíptica ligera.<br>
+                2. <strong>Movilidad (2 min):</strong> Pierna: tobillo, cadera 90/90 y 15 puentes de glúteo. Torso: rotaciones torácicas y hombros.<br>
+                3. <strong>Aproximación (2–3 min):</strong> 1×10 al 50% y 1×5 al 75–80% en el primer ejercicio.
+              </div>
+            ` : ''}
+          </div>
+          <div class="t-lg" style="margin:6px 2px 10px;">${session.title}</div>
+          ${exercisesHtml}
+          <button class="btn btn-green btn-full" style="margin-top:4px;margin-bottom:12px;" onclick="finishWorkoutSession('${todayKey}','${session.id}')">
+            ${day.workout.completed && day.workout.sessionId === session.id ? '✓ Sesión finalizada (Actualizar)' : 'Finalizar sesión y cerrar Anillo'}
+          </button>
+        `;
+      }
+
+      document.getElementById("view-gym").innerHTML = `
+        <header class="top-header" style="margin-bottom:10px;">
+          <div>
+            <div class="t-xl">Gym</div>
+            <div class="t-sm">${gymDoneCount} / 5 sesiones + Bici Martes ${bikeDoneFlag ? '✓' : 'Pend.'}</div>
+          </div>
+          <div class="row" style="gap:6px;">
+            <button class="pill" onclick="openSessionPicker('${todayKey}')">Cambiar ⇄</button>
+            <button class="pill ${wakeLockObj ? 'pill-green' : ''}" onclick="toggleWakeLock()">☀ Pantalla</button>
+          </div>
+        </header>
+        <div class="card-sub row-between" style="margin-bottom:12px;">
+          <div>
+            <div class="t-xs t-caps">Siguiente pendiente</div>
+            <div class="t-sm" style="color:#fff;font-weight:600;">${SESSIONS.find(s => s.id === suggestedId).short}</div>
+          </div>
+          <button class="pill ${state.autoRest ? 'pill-cyan' : ''}" onclick="toggleAutoRest()">⏱ Auto: ${state.autoRest ? 'ON' : 'OFF'}</button>
+        </div>
+        ${bodyHtml}
+        <footer class="footer-sign">${CLIENT.signature}</footer>
+      `;
+    }
+
+    function toggleWarmup() { state.warmupOpen = !state.warmupOpen; saveState(); renderGym(); }
+    function toggleAutoRest() { state.autoRest = !state.autoRest; saveState(); renderGym(); showToast(state.autoRest ? "Descanso automático ON" : "Descanso automático OFF"); }
+
+    async function toggleWakeLock() {
+      if (wakeLockObj) {
+        try { await wakeLockObj.release(); } catch (e) {}
+        wakeLockObj = null; renderGym(); return showToast("Bloqueo de pantalla normal");
+      }
+      if ("wakeLock" in navigator) {
+        try {
+          wakeLockObj = await navigator.wakeLock.request("screen");
+          wakeLockObj.addEventListener("release", () => { wakeLockObj = null; renderGym(); });
+          renderGym(); showToast("Pantalla siempre encendida");
+        } catch (e) { showToast("No se pudo activar pantalla fija"); }
+      } else showToast("Wake Lock no disponible en este navegador");
+    }
+
+    function openSessionPicker(todayKey) {
+      const doneSet = getCompletedSessionsThisWeek(todayKey);
+      const activeId = getActiveSessionId(todayKey);
+      openSheet("Elegir sesión de entrenamiento", `
+        <div class="t-xs" style="margin-bottom:10px;">Cambia libremente de sesión sin perder tus cargas ni PRs.</div>
+        ${SESSIONS.map(s => `
+          <div class="check-row ${doneSet.has(s.id) ? 'done' : ''}" style="${s.id === activeId ? 'border-color:var(--cyan);' : ''}" onclick="selectSession('${todayKey}','${s.id}')">
+            <div class="check-circle">${doneSet.has(s.id) ? '✓' : (s.type === 'cardio' ? '🚴' : '🏋️')}</div>
+            <div style="flex:1;">
+              <div class="t-md" style="font-weight:600;color:#fff;">${s.short}</div>
+              <div class="t-xs">${s.title}</div>
+            </div>
+            ${s.id === activeId ? '<span class="t-xs" style="color:var(--cyan);font-weight:700;">Activa</span>' : ''}
+          </div>
+        `).join("")}
+      `);
+    }
+
+    function selectSession(todayKey, sessionId) {
+      state.selectedSessionId = sessionId;
+      getDay(todayKey).workout.sessionId = sessionId;
+      saveState(); closeSheet(); renderAll();
+    }
+
+    function updateSet(dateKey, exId, setIdx, field, val) {
+      const d = getDay(dateKey);
+      if (!d.workout.setsData[exId]) d.workout.setsData[exId] = [];
+      if (!d.workout.setsData[exId][setIdx]) d.workout.setsData[exId][setIdx] = { weight: "", reps: "", rir: "", done: false };
+      d.workout.setsData[exId][setIdx][field] = val;
+      saveState();
+    }
+
+    function toggleSetDone(dateKey, exId, setIdx, restSec) {
+      const d = getDay(dateKey);
+      if (!d.workout.setsData[exId]) d.workout.setsData[exId] = [];
+      if (!d.workout.setsData[exId][setIdx]) d.workout.setsData[exId][setIdx] = { weight: "", reps: "", rir: "", done: false };
+      const s = d.workout.setsData[exId][setIdx];
+      s.done = !s.done;
+      if (s.done) {
+        const ep = calcEpley1RM(s.weight, s.reps);
+        if (ep > 0 && ep > ((state.prs[exId] && state.prs[exId].epley) || 0)) {
+          state.prs[exId] = { weight: Number(s.weight), reps: Number(s.reps), epley: ep, dateKey };
+          showToast("🏆 ¡Nuevo Récord Personal (PR)!");
+        }
+        if (state.autoRest) startRestTimer(restSec || 90);
+      }
+      saveState(); renderAll();
+    }
+
+    function finishWorkoutSession(dateKey, sessionId) {
+      const d = getDay(dateKey);
+      d.workout.sessionId = sessionId;
+      d.workout.completed = true;
+      const sess = SESSIONS.find(s => s.id === sessionId);
+      if (sess && sess.type === "gym") {
+        sess.exercises.forEach(ex => {
+          const sets = (d.workout.setsData[ex.id] || []).filter(s => s && (Number(s.weight) > 0 || Number(s.reps) > 0));
+          if (sets.length > 0) {
+            if (!state.exerciseHistory[ex.id]) state.exerciseHistory[ex.id] = [];
+            const maxW = Math.max(...sets.map(s => Number(s.weight) || 0));
+            const maxEpley = Math.max(...sets.map(s => calcEpley1RM(s.weight, s.reps)));
+            state.exerciseHistory[ex.id].push({ dateKey, maxW, maxEpley, sets });
+          }
+        });
+      }
+      saveState(); renderAll(); showToast("¡Sesión finalizada! Anillo verde cerrado");
+    }
+
+    function toggleBikeTimer() {
+      if (bikeInterval) { clearInterval(bikeInterval); bikeInterval = null; }
+      else {
+        bikeInterval = setInterval(() => {
+          bikeSeconds++;
+          const el = document.getElementById("bikeTimerDisplay");
+          if (el) el.textContent = `${String(Math.floor(bikeSeconds / 60)).padStart(2, "0")}:${String(bikeSeconds % 60).padStart(2, "0")}`;
+        }, 1000);
+      }
+      renderGym();
+    }
+
+    function applyBikeTimer(dateKey) {
+      const mins = Math.max(1, Math.round(bikeSeconds / 60));
+      if (bikeInterval) { clearInterval(bikeInterval); bikeInterval = null; }
+      bikeSeconds = 0; addBikeMin(dateKey, mins);
+    }
+
+    function addBikeMin(dateKey, delta) {
+      const d = getDay(dateKey);
+      d.workout.sessionId = "s2";
+      d.workout.bikeMin = Math.max(0, (d.workout.bikeMin || 0) + delta);
+      if (d.workout.bikeMin >= CLIENT.goals.bikeMin) d.workout.completed = true;
+      saveState(); renderAll();
+    }
+
+    function setBikeMin(dateKey, val) {
+      const d = getDay(dateKey);
+      d.workout.sessionId = "s2"; d.workout.bikeMin = val;
+      if (val >= CLIENT.goals.bikeMin) d.workout.completed = true;
+      saveState(); renderAll(); showToast("Bicicleta registrada");
+    }
+
+    function openTechSheet(exId, sessionId) {
+      const ex = SESSIONS.find(s => s.id === sessionId).exercises.find(e => e.id === exId);
+      const q = encodeURIComponent(ex.name + " tecnica correcta gimnasio");
+      openSheet("Guía técnica", `
+        <div class="t-lg" style="margin-bottom:8px;">${ex.name}</div>
+        <div class="card-sub" style="margin-bottom:14px;"><div class="t-sm" style="color:#fff;">${ex.tech}</div></div>
+        <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener noreferrer" class="btn btn-pink btn-full" style="text-decoration:none;">▶ Ver video en YouTube</a>
+      `);
+    }
+
+    function openAltSheet(exId, sessionId) {
+      const ex = SESSIONS.find(s => s.id === sessionId).exercises.find(e => e.id === exId);
+      const curIdx = state.exerciseAltIdx[exId] || 0;
+      const options = [ex.name, ...ex.alts];
+      openSheet("Alternativas biomecánicas", `
+        ${options.map((name, idx) => `
+          <div class="check-row ${curIdx === idx ? 'done' : ''}" onclick="setExerciseAlt('${exId}', ${idx})">
+            <div class="check-circle">${curIdx === idx ? '✓' : ''}</div>
+            <div class="t-sm" style="color:#fff;">${name} ${idx === 0 ? '<span class="t-xs">(Original)</span>' : ''}</div>
+          </div>
+        `).join("")}
+      `);
+    }
+
+    function setExerciseAlt(exId, idx) { state.exerciseAltIdx[exId] = idx; saveState(); closeSheet(); renderGym(); }
+
+    function openNoteSheet(exId, exName) {
+      openSheet("Ajuste de máquina / notas", `
+        <div class="t-sm" style="color:#fff;font-weight:600;margin-bottom:8px;">${exName}</div>
+        <textarea id="exNoteInput" rows="4" placeholder="Ej. Asiento en nivel 4, agarre medio...">${escapeHtml(state.exerciseNotes[exId] || "")}</textarea>
+        <button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="saveExerciseNote('${exId}')">Guardar ajuste</button>
+      `);
+    }
+
+    function saveExerciseNote(exId) {
+      state.exerciseNotes[exId] = (document.getElementById("exNoteInput").value || "").trim();
+      saveState(); closeSheet(); renderGym(); showToast("Ajuste guardado");
+    }
+
+    function openPlatesSheet(dateKey, exId, exName) {
+      const d = getDay(dateKey);
+      const s1 = (d.workout.setsData[exId] && d.workout.setsData[exId][0]) || {};
+      const defaultW = Number(s1.weight) || 60;
+      openSheet("Calculadora de discos y aproximación", `
+        <div class="t-sm" style="color:#fff;font-weight:600;margin-bottom:10px;">${exName}</div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div><div class="t-xs" style="margin-bottom:4px;">Peso total (kg)</div><input type="number" id="plateTotalW" value="${defaultW}" step="2.5" oninput="updatePlatesUI()" /></div>
+          <div><div class="t-xs" style="margin-bottom:4px;">Barra</div>
+            <select id="plateBarW" onchange="updatePlatesUI()">
+              <option value="20">Olímpica (20 kg)</option>
+              <option value="15">Femenil (15 kg)</option>
+              <option value="10">Corta / Z (10 kg)</option>
+              <option value="0">Smith / Sin barra (0 kg)</option>
+            </select>
+          </div>
+        </div>
+        <div id="platesResult"></div>
+      `);
+      updatePlatesUI();
+    }
+
+    function updatePlatesUI() {
+      const total = Number(document.getElementById("plateTotalW").value) || 0;
+      const bar = Number(document.getElementById("plateBarW").value) || 0;
+      const perSide = Math.max(0, (total - bar) / 2);
+      const avail = [
+        { w: 20, color: "#0A84FF", h: 66 }, { w: 15, color: "#FFD60A", h: 58 },
+        { w: 10, color: "#30D158", h: 50 }, { w: 5, color: "#FFFFFF", h: 42 },
+        { w: 2.5, color: "#FF453A", h: 36 }, { w: 1.25, color: "#AEAEB2", h: 30 }
+      ];
+      let rem = perSide; const chosen = [];
+      avail.forEach(p => { while (rem >= p.w - 0.01) { chosen.push(p); rem -= p.w; } });
+      const platesHtml = chosen.length > 0
+        ? chosen.map(p => `<div class="plate" style="background:${p.color};height:${p.h}px;">${p.w}</div>`).join("")
+        : `<span class="t-xs">Solo barra (${bar} kg)</span>`;
+      const warmups = [
+        { pct: 50, reps: "8 reps", w: Math.round((total * 0.5) / 2.5) * 2.5 },
+        { pct: 70, reps: "5 reps", w: Math.round((total * 0.7) / 2.5) * 2.5 },
+        { pct: 85, reps: "2–3 reps", w: Math.round((total * 0.85) / 2.5) * 2.5 }
+      ];
+      document.getElementById("platesResult").innerHTML = `
+        <div class="t-xs" style="text-align:center;">Por lado: <strong style="color:#fff;">${perSide.toFixed(2)} kg</strong></div>
+        <div class="barbell-visual"><div class="bar-sleeve"></div>${platesHtml}</div>
+        <div class="t-sm" style="color:#fff;font-weight:700;margin:10px 0 6px;">Series de aproximación</div>
+        ${warmups.map(wu => `<div class="ing-item"><span>${wu.pct}% · ${wu.reps}</span><strong style="color:var(--cyan);">${wu.w} kg</strong></div>`).join("")}
+      `;
+    }
+
+    /* Cronómetro Dynamic Island */
+    let restTimerId = null, restRemaining = 0, restPaused = false;
+    function startRestTimer(seconds) {
+      restRemaining = seconds; restPaused = false; clearInterval(restTimerId);
+      document.getElementById("islandTimer").classList.add("show");
+      document.getElementById("islandPauseBtn").textContent = "Pausa";
+      updateIslandDisplay();
+      restTimerId = setInterval(() => {
+        if (restPaused) return;
+        restRemaining--; updateIslandDisplay();
+        if (restRemaining <= 0) {
+          stopRestTimer(); playTimerChime();
+          if (navigator.vibrate) navigator.vibrate([160, 80, 160]);
+          showToast("¡Descanso terminado!");
+        }
+      }, 1000);
+    }
+    function updateIslandDisplay() {
+      const m = String(Math.floor(Math.max(0, restRemaining) / 60)).padStart(2, "0");
+      const s = String(Math.max(0, restRemaining) % 60).padStart(2, "0");
+      document.getElementById("islandTimeText").textContent = `${m}:${s}`;
+    }
+    function adjustRestTimer(d) { restRemaining = Math.max(5, restRemaining + d); updateIslandDisplay(); }
+    function togglePauseRestTimer() { restPaused = !restPaused; document.getElementById("islandPauseBtn").textContent = restPaused ? "Seguir" : "Pausa"; }
+    function stopRestTimer() { clearInterval(restTimerId); restTimerId = null; document.getElementById("islandTimer").classList.remove("show"); }
+    function playTimerChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.5);
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       8. PESTAÑA 4 — DIARIO
+       ============================================================ */
+    function renderDiario() {
+      const todayKey = getLogicalDateKey();
+      const yesterdayKey = shiftDateKey(todayKey, -1);
+      const weekStripHtml = getWeekDays(todayKey).map(wd => {
+        const r = getDayRings(wd.dateKey);
+        const isToday = wd.dateKey === todayKey, isYest = wd.dateKey === yesterdayKey;
+        return `
+          <button class="week-day-btn ${isToday ? 'today' : ''} ${isYest ? 'yesterday' : ''}" onclick="${isYest ? `openRescueSheet('${yesterdayKey}')` : `openDaySummarySheet('${wd.dateKey}')`}">
+            <span class="t-xs" style="color:${isToday ? 'var(--cyan)' : '#fff'};font-weight:700;">${wd.label}</span>
+            ${renderMiniRingsSVG(r.nut, r.mov, r.hyd, 32)}
+          </button>
+        `;
+      }).join("");
+
+      const recentKeys = Object.keys(state.days).sort().reverse().slice(0, 7);
+      const recentHtml = recentKeys.length === 0 ? `<div class="t-sm">Aún no hay días registrados.</div>` : recentKeys.map(k => {
+        const d = state.days[k], r = getDayRings(k);
+        return `
+          <div class="card-sub row-between" style="margin-bottom:8px;cursor:pointer;" onclick="${k === yesterdayKey ? `openRescueSheet('${yesterdayKey}')` : `openDaySummarySheet('${k}')`}">
+            <div class="row">
+              ${renderMiniRingsSVG(r.nut, r.mov, r.hyd, 38)}
+              <div>
+                <div class="t-md" style="font-weight:600;color:#fff;">${formatShortDate(k)} ${k === todayKey ? '· Hoy' : (k === yesterdayKey ? '· Ayer' : '')}</div>
+                <div class="t-xs">${r.mealsDone}/4 comidas · ${r.waterL} L · ${(d.steps || 0).toLocaleString("es-MX")} pasos</div>
+                <div class="t-xs" style="color:var(--green);">${r.movLabel}</div>
+              </div>
+            </div>
+            <span class="t-xs">›</span>
+          </div>
+        `;
+      }).join("");
+
+      const medals = getMedalsStatus();
+      document.getElementById("view-diario").innerHTML = `
+        <header class="top-header" style="margin-bottom:12px;">
+          <div><div class="t-xl">Diario</div><div class="t-sm">Historial semanal, rescate de ayer y medallas</div></div>
+        </header>
+        <div class="card">
+          <div class="row-between">
+            <div class="t-lg">Esta semana</div>
+            <button class="btn-xs btn-ghost" style="color:var(--orange);border-color:rgba(255,159,10,0.4);" onclick="openRescueSheet('${yesterdayKey}')">↺ Rescatar ayer</button>
+          </div>
+          <div class="week-strip" style="border-top:none;padding-top:6px;">${weekStripHtml}</div>
+        </div>
+        <div class="card">
+          <div class="t-lg" style="margin-bottom:10px;">Historial reciente</div>
+          ${recentHtml}
+        </div>
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div class="t-lg">Medallas</div>
+            <span class="t-xs">${medals.filter(m => m.unlocked).length} / ${medals.length}</span>
+          </div>
+          <div class="medals-grid">
+            ${medals.map(m => `
+              <button class="medal-card ${m.unlocked ? 'unlocked' : 'locked'}" onclick="openMedalSheet('${m.id}')">
+                <div class="row-between"><span style="font-size:24px;">${m.icon}</span><span class="t-xs" style="color:${m.unlocked ? 'var(--gold)' : 'var(--dim)'};font-weight:700;">${m.unlocked ? 'Lograda' : 'Pendiente'}</span></div>
+                <div class="t-md" style="font-weight:700;color:#fff;">${m.name}</div>
+                <div class="t-xs">${m.progress}</div>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+        <footer class="footer-sign">${CLIENT.signature}</footer>
+      `;
+    }
+
+    function openRescueSheet(yesterdayKey) {
+      const d = getDay(yesterdayKey);
+      openSheet(`Rescatar ayer (${formatShortDate(yesterdayKey)})`, `
+        <div class="t-xs" style="margin-bottom:10px;">Completa lo que faltó registrar ayer para conservar tu racha.</div>
+        ${MEALS.map(m => `
+          <div class="check-row ${d.meals[m.id] ? 'done-pink' : ''}" onclick="toggleRescueMeal('${yesterdayKey}','${m.id}')">
+            <div class="check-circle">${d.meals[m.id] ? '✓' : ''}</div>
+            <span class="t-sm" style="color:#fff;">${m.label}</span>
+          </div>
+        `).join("")}
+        <div class="grid-2" style="margin:10px 0;">
+          <div><div class="t-xs" style="margin-bottom:4px;">Agua (ml)</div><input type="number" id="rescueWater" value="${d.waterMl || 0}" step="250" /></div>
+          <div><div class="t-xs" style="margin-bottom:4px;">Pasos</div><input type="number" id="rescueSteps" value="${d.steps || 0}" step="500" /></div>
+        </div>
+        <div class="check-row ${d.workout.completed ? 'done' : ''}" onclick="toggleRescueWorkout('${yesterdayKey}')">
+          <div class="check-circle">${d.workout.completed ? '✓' : ''}</div>
+          <span class="t-sm" style="color:#fff;">Marcar entrenamiento de ayer completado</span>
+        </div>
+        <button class="btn btn-primary btn-full" style="margin-top:10px;" onclick="saveRescueNumbers('${yesterdayKey}')">Guardar cambios de ayer</button>
+      `);
+    }
+    function toggleRescueMeal(k, id) { const d = getDay(k); d.meals[id] = !d.meals[id]; saveState(); openRescueSheet(k); renderDiario(); }
+    function toggleRescueWorkout(k) { const d = getDay(k); d.workout.completed = !d.workout.completed; saveState(); openRescueSheet(k); renderDiario(); }
+    function saveRescueNumbers(k) {
+      const d = getDay(k);
+      d.waterMl = Math.max(0, parseInt(document.getElementById("rescueWater").value, 10) || 0);
+      d.steps = Math.max(0, parseInt(document.getElementById("rescueSteps").value, 10) || 0);
+      saveState(); closeSheet(); renderAll(); showToast("Ayer actualizado");
+    }
+
+    function openDaySummarySheet(dateKey) {
+      const d = state.days[dateKey], r = getDayRings(dateKey);
+      openSheet(`Resumen del ${formatShortDate(dateKey)}`, `
+        <div class="row" style="justify-content:center;margin-bottom:14px;">${renderMiniRingsSVG(r.nut, r.mov, r.hyd, 106)}</div>
+        <div class="ing-item"><span>Nutrición</span><strong>${r.mealsDone}/4 comidas (${r.nut}%)</strong></div>
+        <div class="ing-item"><span>Movimiento</span><strong>${r.movLabel}</strong></div>
+        <div class="ing-item"><span>Hidratación</span><strong>${r.waterL} / 2.80 L</strong></div>
+        <div class="ing-item"><span>Pasos diarios</span><strong>${(d && d.steps ? d.steps : 0).toLocaleString("es-MX")}</strong></div>
+      `);
+    }
+
+    function openMedalSheet(medalId) {
+      const m = getMedalsStatus().find(x => x.id === medalId);
+      if (!m) return;
+      openSheet("Detalle de medalla", `
+        <div style="text-align:center;padding:8px 0 14px;">
+          <div style="font-size:52px;margin-bottom:8px;">${m.icon}</div>
+          <div class="t-xl">${m.name}</div>
+          <div class="pill ${m.unlocked ? 'pill-green' : ''}" style="margin-top:8px;">${m.unlocked ? '✓ Desbloqueada' : 'Pendiente'} · ${m.progress}</div>
+        </div>
+        <div class="card-sub"><div class="t-xs t-caps" style="margin-bottom:4px;">Criterio</div><div class="t-sm" style="color:#fff;">${m.criteria}</div></div>
+      `);
+    }
+
+    /* ============================================================
+       9. PESTAÑA 5 — PROGRESO
+       ============================================================ */
+    function renderLineChartSVG(points, unit, color) {
+      if (points.length === 0) return `<div class="t-xs" style="padding:20px;text-align:center;">Registra tu primera sesión o bitácora para ver la curva.</div>`;
+      const w = 340, h = 140, pad = 24;
+      const vals = points.map(p => p.val);
+      const minV = Math.min(...vals) - 1, maxV = Math.max(...vals) + 1, span = Math.max(0.5, maxV - minV);
+      const coords = points.map((p, i) => ({
+        x: points.length === 1 ? w / 2 : pad + (i / (points.length - 1)) * (w - pad * 2),
+        y: h - pad - ((p.val - minV) / span) * (h - pad * 2),
+        ...p
+      }));
+      const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      return `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">
+          ${points.length > 1 ? `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />` : ''}
+          ${coords.map(c => `
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="${color}" stroke="#000" stroke-width="1.5" />
+            <text x="${c.x.toFixed(1)}" y="${(c.y - 9).toFixed(1)}" fill="#fff" font-size="10" text-anchor="middle" font-weight="600">${c.val}${unit}</text>
+            <text x="${c.x.toFixed(1)}" y="${h - 6}" fill="#8e8e93" font-size="9" text-anchor="middle">${c.label}</text>
+          `).join("")}
+        </svg>
+      `;
+    }
+
+    function renderProgreso() {
+      const logs = state.weeklyLogs || [];
+      const latest = logs.length > 0 ? logs[logs.length - 1] : null;
+      const curWeight = (latest && latest.avgWeight) || CLIENT.baseline.weight;
+      const curWaist = (latest && latest.waist) || CLIENT.baseline.waist;
+      const curAbd = (latest && latest.abdomen) || CLIENT.baseline.abdomen;
+      const curHip = (latest && latest.hip) || CLIENT.baseline.hip;
+      const curThigh = (latest && latest.thigh) || CLIENT.baseline.thigh;
+      const htPr = state.prs["hip_thrust"] ? `${state.prs["hip_thrust"].weight} kg` : "Sin registro";
+
+      const diffTag = (cur, base, unit) => {
+        const d = Math.round((cur - base) * 10) / 10;
+        if (d === 0) return `<span class="t-xs">0 ${unit}</span>`;
+        const col = d < 0 ? "var(--green)" : "var(--orange)";
+        return `<span class="t-xs num" style="color:${col};font-weight:700;">${d > 0 ? '+' : ''}${d} ${unit}</span>`;
+      };
+
+      const weightPoints = [{ label: "Inicio", val: CLIENT.baseline.weight }];
+      logs.forEach((l, i) => { if (l.avgWeight) weightPoints.push({ label: `S${i + 1}`, val: Number(l.avgWeight) }); });
+
+      const strEx = state.selectedStrengthEx || "hip_thrust";
+      const strPoints = (state.exerciseHistory[strEx] || []).slice(-8).map(h => ({ label: formatShortDate(h.dateKey), val: h.maxW || h.maxEpley }));
+
+      document.getElementById("view-progreso").innerHTML = `
+        <header class="top-header" style="margin-bottom:12px;">
+          <div><div class="t-xl">Progreso</div><div class="t-sm">Inicio vs. Hoy, gráficas, 9:16 y Bitácora Dominical</div></div>
+        </header>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div class="t-lg">Inicio vs. Hoy</div>
+            <span class="pill pill-purple">Meta: 26.8% → 20%</span>
+          </div>
+          <div class="grid-2">
+            <div class="card-sub"><div class="t-xs">PESO</div><div class="t-lg num">${curWeight} kg</div><div class="row-between"><span class="t-xs">Base: ${CLIENT.baseline.weight}</span>${diffTag(curWeight, CLIENT.baseline.weight, 'kg')}</div></div>
+            <div class="card-sub"><div class="t-xs">CINTURA</div><div class="t-lg num">${curWaist} cm</div><div class="row-between"><span class="t-xs">Base: ${CLIENT.baseline.waist}</span>${diffTag(curWaist, CLIENT.baseline.waist, 'cm')}</div></div>
+            <div class="card-sub"><div class="t-xs">ABDOMEN</div><div class="t-lg num">${curAbd} cm</div><div class="row-between"><span class="t-xs">Base: ${CLIENT.baseline.abdomen}</span>${diffTag(curAbd, CLIENT.baseline.abdomen, 'cm')}</div></div>
+            <div class="card-sub"><div class="t-xs">CADERA / PIERNA</div><div class="t-lg num">${curHip} / ${curThigh}</div><div class="t-xs">Base: 94 / 54 cm</div></div>
+          </div>
+          <div class="card-sub row-between" style="margin-top:10px;">
+            <span class="t-sm">Fuerza Hip Thrust (PR)</span>
+            <strong class="t-md num" style="color:var(--gold);">${htPr}</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="t-lg" style="margin-bottom:8px;">Evolución de peso semanal</div>
+          ${renderLineChartSVG(weightPoints, " kg", "#00D4FF")}
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <div class="t-lg">Curva de fuerza</div>
+            <select style="width:auto;padding:6px 10px;font-size:12px;" onchange="changeStrengthEx(this.value)">
+              ${BASIC_EXERCISES.map(b => `<option value="${b.id}" ${b.id === strEx ? 'selected' : ''}>${b.label}</option>`).join("")}
+            </select>
+          </div>
+          ${renderLineChartSVG(strPoints, " kg", "#92E82A")}
+        </div>
+
+        <div class="card">
+          <div class="t-lg" style="margin-bottom:4px;">Tarjeta compartible 9:16</div>
+          <div class="t-xs" style="margin-bottom:10px;">Imagen PNG OLED para historias</div>
+          <div class="segmented">
+            <button class="seg-btn ${state.shareMode === 'perfect' ? 'active' : ''}" onclick="setShareMode('perfect')">Día Perfecto</button>
+            <button class="seg-btn ${state.shareMode === 'pr' ? 'active' : ''}" onclick="setShareMode('pr')">Nuevo PR</button>
+          </div>
+          ${state.shareMode === 'pr' ? `
+            <select style="margin-bottom:10px;" onchange="setSharePrEx(this.value)">
+              ${BASIC_EXERCISES.map(b => `<option value="${b.id}" ${b.id === state.sharePrEx ? 'selected' : ''}>${b.label}</option>`).join("")}
+            </select>
+          ` : ''}
+          <div style="display:flex;justify-content:center;margin:10px 0;">
+            <canvas id="shareCanvas" width="1080" height="1920" style="width:160px;height:284px;border-radius:16px;border:1px solid var(--border-strong);background:#000;"></canvas>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" style="flex:1;" onclick="downloadSharePNG()">Descargar PNG 9:16</button>
+            <button class="btn btn-ghost" onclick="nativeSharePNG()">Compartir</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="t-lg" style="margin-bottom:4px;">Bitácora Dominical</div>
+          <div class="t-xs" style="margin-bottom:10px;">4 pesajes en ayunas (kg) para promedio semanal</div>
+          <div class="grid-4" style="margin-bottom:10px;">
+            <div><div class="t-xs">Lunes</div><input type="number" step="0.1" id="wLun" placeholder="kg" oninput="calcWeeklyAvg()" /></div>
+            <div><div class="t-xs">Miérc.</div><input type="number" step="0.1" id="wMie" placeholder="kg" oninput="calcWeeklyAvg()" /></div>
+            <div><div class="t-xs">Viernes</div><input type="number" step="0.1" id="wVie" placeholder="kg" oninput="calcWeeklyAvg()" /></div>
+            <div><div class="t-xs">Domingo</div><input type="number" step="0.1" id="wDom" placeholder="kg" oninput="calcWeeklyAvg()" /></div>
+          </div>
+          <div class="card-sub row-between" style="margin-bottom:12px;">
+            <span class="t-sm">Peso promedio semanal</span>
+            <strong id="weeklyAvgOut" class="t-lg num" style="color:var(--cyan);">Sin registro</strong>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div><div class="t-xs">Cintura (cm)</div><input type="number" step="0.5" id="mWaist" placeholder="${CLIENT.baseline.waist}" /></div>
+            <div><div class="t-xs">Abdomen (cm)</div><input type="number" step="0.5" id="mAbd" placeholder="${CLIENT.baseline.abdomen}" /></div>
+            <div><div class="t-xs">Cadera (cm)</div><input type="number" step="0.5" id="mHip" placeholder="${CLIENT.baseline.hip}" /></div>
+            <div><div class="t-xs">Pierna (cm)</div><input type="number" step="0.5" id="mThigh" placeholder="${CLIENT.baseline.thigh}" /></div>
+            <div><div class="t-xs">Cumplimiento plan (%)</div><input type="number" id="mComp" placeholder="0-100" /></div>
+            <div><div class="t-xs">Rendimiento (1-10)</div><input type="number" id="mPerf" placeholder="1-10" /></div>
+            <div><div class="t-xs">Hambre (1-10)</div><input type="number" id="mHunger" placeholder="1-10" /></div>
+            <div><div class="t-xs">Energía (1-10)</div><input type="number" id="mEnergy" placeholder="1-10" /></div>
+            <div><div class="t-xs">Sueño (1-10)</div><input type="number" id="mSleep" placeholder="1-10" /></div>
+            <div><div class="t-xs">Estrés (1-10)</div><input type="number" id="mStress" placeholder="1-10" /></div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div class="t-xs" style="margin-bottom:4px;">Notas y fase de ciclo menstrual</div>
+            <textarea id="mNotes" rows="3" placeholder="Retención, sensaciones, fase del ciclo..."></textarea>
+          </div>
+          <div class="col" style="gap:8px;">
+            <button class="btn btn-primary btn-full" onclick="saveSundayLog()">Guardar bitácora</button>
+            <button class="btn btn-whatsapp btn-full" onclick="sendWhatsAppReview()">Enviar revisión por WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="t-lg" style="margin-bottom:8px;">Respaldo JSON</div>
+          <div class="row">
+            <button class="btn btn-sm btn-ghost" style="flex:1;" onclick="exportJSON()">Exportar JSON</button>
+            <label class="btn btn-sm btn-ghost" style="flex:1;cursor:pointer;">Importar JSON<input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" /></label>
+          </div>
+        </div>
+
+        <footer class="footer-sign">${CLIENT.signature}</footer>
+      `;
+      drawShareCanvas();
+    }
+
+    function changeStrengthEx(v) { state.selectedStrengthEx = v; saveState(); renderProgreso(); }
+    function setShareMode(m) { state.shareMode = m; saveState(); renderProgreso(); }
+    function setSharePrEx(v) { state.sharePrEx = v; saveState(); drawShareCanvas(); }
+
+    function drawShareCanvas() {
+      const canvas = document.getElementById("shareCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d"), W = 1080, H = 1920;
+      ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 4; ctx.strokeRect(48, 48, W - 96, H - 96);
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 64px -apple-system, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(CLIENT.name, W / 2, 190);
+      ctx.fillStyle = "#9a9aa4"; ctx.font = "500 34px -apple-system, sans-serif";
+      ctx.fillText(getSpanishFullDate(getLogicalDateKey()), W / 2, 250);
+
+      if (state.shareMode === "perfect") {
+        const r = getDayRings(getLogicalDateKey()), streak = computeStreak();
+        const cx = W / 2, cy = 760;
+        const drawArc = (rad, pct, col) => {
+          ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.strokeStyle = col + "30"; ctx.lineWidth = 54; ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * Math.min(100, pct) / 100));
+          ctx.strokeStyle = col; ctx.lineWidth = 54; ctx.lineCap = "round"; ctx.stroke();
+        };
+        drawArc(290, r.nut, "#FA114F"); drawArc(215, r.mov, "#92E82A"); drawArc(140, r.hyd, "#00D4FF");
+        ctx.fillStyle = "#ffffff"; ctx.font = "700 58px -apple-system, sans-serif"; ctx.fillText("DÍA PERFECTO", W / 2, 1220);
+        ctx.fillStyle = "#FA114F"; ctx.font = "600 40px -apple-system, sans-serif"; ctx.fillText(`Nutrición: ${r.mealsDone}/4 (${r.nut}%)`, W / 2, 1320);
+        ctx.fillStyle = "#92E82A"; ctx.fillText(`Movimiento: ${r.movLabel}`, W / 2, 1390);
+        ctx.fillStyle = "#00D4FF"; ctx.fillText(`Hidratación: ${r.waterL} / 2.80 L`, W / 2, 1460);
+        ctx.fillStyle = "#FF9F0A"; ctx.font = "700 46px -apple-system, sans-serif"; ctx.fillText(`🔥 Racha activa: ${streak} días`, W / 2, 1570);
+      } else {
+        const exId = state.sharePrEx || "hip_thrust";
+        const exObj = BASIC_EXERCISES.find(b => b.id === exId) || BASIC_EXERCISES[0];
+        const pr = state.prs[exId];
+        ctx.fillStyle = "#FFD60A"; ctx.font = "700 120px -apple-system, sans-serif"; ctx.fillText("🏆", W / 2, 620);
+        ctx.font = "700 52px -apple-system, sans-serif"; ctx.fillText("NUEVO RÉCORD PERSONAL", W / 2, 740);
+        ctx.fillStyle = "#ffffff"; ctx.font = "700 68px -apple-system, sans-serif"; ctx.fillText(exObj.label.toUpperCase(), W / 2, 920);
+        ctx.fillStyle = "#92E82A"; ctx.font = "800 118px -apple-system, sans-serif";
+        ctx.fillText(pr ? `${pr.weight} kg × ${pr.reps}` : "Sin registro", W / 2, 1110);
+      }
+      ctx.fillStyle = "#8e8e93"; ctx.font = "600 34px -apple-system, sans-serif"; ctx.fillText(CLIENT.signature, W / 2, 1800);
+    }
+
+    function downloadSharePNG() {
+      const c = document.getElementById("shareCanvas"); if (!c) return;
+      const a = document.createElement("a"); a.download = `Ale_GalMor_${state.shareMode}_${getLogicalDateKey()}.png`;
+      a.href = c.toDataURL("image/png"); a.click(); showToast("PNG 9:16 descargado");
+    }
+
+    async function nativeSharePNG() {
+      const c = document.getElementById("shareCanvas");
+      if (!c || !navigator.share) return downloadSharePNG();
+      c.toBlob(async blob => {
+        try { await navigator.share({ files: [new File([blob], "Ale_GalMor.png", { type: "image/png" })], title: "Ale GalMor" }); }
+        catch (e) { downloadSharePNG(); }
+      });
+    }
+
+    function calcWeeklyAvg() {
+      const vals = ["wLun", "wMie", "wVie", "wDom"].map(id => parseFloat(document.getElementById(id).value)).filter(v => !isNaN(v) && v > 0);
+      const out = document.getElementById("weeklyAvgOut");
+      if (vals.length === 0) { out.textContent = "Sin registro"; return null; }
+      const avg = Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 100) / 100;
+      out.textContent = `${avg} kg`; return avg;
+    }
+
+    function getSundayFormValues() {
+      const avg = calcWeeklyAvg();
+      const valOr = id => { const v = (document.getElementById(id).value || "").trim(); return v ? v : "Sin registro"; };
+      return {
+        dateKey: getLogicalDateKey(), avgWeight: avg,
+        waist: parseFloat(document.getElementById("mWaist").value) || null,
+        abdomen: parseFloat(document.getElementById("mAbd").value) || null,
+        hip: parseFloat(document.getElementById("mHip").value) || null,
+        thigh: parseFloat(document.getElementById("mThigh").value) || null,
+        comp: valOr("mComp"), perf: valOr("mPerf"), hunger: valOr("mHunger"),
+        energy: valOr("mEnergy"), sleep: valOr("mSleep"), stress: valOr("mStress"), notes: valOr("mNotes")
+      };
+    }
+
+    function saveSundayLog() { state.weeklyLogs.push(getSundayFormValues()); saveState(); renderProgreso(); showToast("Bitácora guardada"); }
+
+    function sendWhatsAppReview() {
+      const d = getSundayFormValues();
+      const msg = [
+        `📋 *Revisión Dominical — ${CLIENT.name}*`,
+        `Fecha: ${formatShortDate(d.dateKey)}`,
+        `• Peso promedio semanal: ${d.avgWeight ? d.avgWeight + ' kg' : 'Sin registro'}`,
+        `• Cintura: ${d.waist ? d.waist + ' cm' : 'Sin registro'} | Abdomen: ${d.abdomen ? d.abdomen + ' cm' : 'Sin registro'}`,
+        `• Cadera: ${d.hip ? d.hip + ' cm' : 'Sin registro'} | Pierna: ${d.thigh ? d.thigh + ' cm' : 'Sin registro'}`,
+        `• Cumplimiento del plan: ${d.comp === 'Sin registro' ? 'Sin registro' : d.comp + '%'}`,
+        `• Rendimiento: ${d.perf === 'Sin registro' ? 'Sin registro' : d.perf + '/10'}`,
+        `• Hambre: ${d.hunger === 'Sin registro' ? 'Sin registro' : d.hunger + '/10'} | Energía: ${d.energy === 'Sin registro' ? 'Sin registro' : d.energy + '/10'}`,
+        `• Sueño: ${d.sleep === 'Sin registro' ? 'Sin registro' : d.sleep + '/10'} | Estrés: ${d.stress === 'Sin registro' ? 'Sin registro' : d.stress + '/10'}`,
+        `• Notas: ${d.notes}`
+      ].join("\n");
+      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = `respaldo_ale_galmor_${getLogicalDateKey()}.json`; a.click(); URL.revokeObjectURL(url);
+      showToast("Respaldo JSON exportado");
+    }
+
+    function importJSON(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          if (!p || !p.days) return showToast("JSON no válido");
+          state = Object.assign(defaultState(), p); saveState(); renderAll(); showToast("Respaldo restaurado");
+        } catch (err) { showToast("Error al leer JSON"); }
+      };
+      r.readAsText(f);
+    }
+
+    /* ============================================================
+       10. NAVEGACIÓN, SHEET Y UTILIDADES
+       ============================================================ */
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+      document.getElementById(`view-${tab}`).classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: "instant" });
+      renderAll();
+    }
+    function openSheet(title, html) {
+      document.getElementById("sheetTitle").textContent = title;
+      document.getElementById("sheetBody").innerHTML = html;
+      document.getElementById("sheetBackdrop").classList.add("open");
+    }
+    function closeSheet() { document.getElementById("sheetBackdrop").classList.remove("open"); }
+    function handleBackdropClick(e) { if (e.target.id === "sheetBackdrop") closeSheet(); }
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function renderAll() {
+      if (currentTab === "resumen") renderResumen();
+      if (currentTab === "dieta") renderDieta();
+      if (currentTab === "gym") renderGym();
+      if (currentTab === "diario") renderDiario();
+      if (currentTab === "progreso") renderProgreso();
+    }
+    window.addEventListener("DOMContentLoaded", renderAll);
+  </script>
+</body>
+</html>
